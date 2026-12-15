@@ -1,0 +1,3878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天玑 · 投资与育儿工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #fdf7e7;
+      --bg2: #fbf0d5;
+      --card: #fffdf6;
+      --card2: #fff9ec;
+      --ink: #3b3122;
+      --ink2: #5b4c36;
+      --muted: #8b7a5e;
+      --faint: #a99677;
+      --line: #ecdfc0;
+      --line2: #f4e9d0;
+      --sun: #e0912f;
+      --sun-d: #c1741c;
+      --sun-s: #fdf0d8;
+      --amber: #d9822b;
+      --amber-s: #fbeeda;
+      --clay: #bf6544;
+      --clay-s: #fbeae2;
+      --olive: #7f8d47;
+      --olive-s: #f0f2e0;
+      --rose: #c25b7c;
+      --rose-s: #fbe8ee;
+      --brown: #8a5a2b;
+      --sh: 0 1px 2px rgba(150, 116, 54, 0.05), 0 6px 18px -10px rgba(150, 116, 54, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      font-size: 14.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #f6dfae;
+      color: #3b3122;
+    }
+
+    /* 顶部极细琥珀金阅读进度条 */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #f6b64f, #d9822b, #bf6544);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    /* 暖色荧光笔高亮标注 */
+    mark.hl {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 45%, #fde29c 45%);
+      color: #4a2e08;
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* 布局外壳 */
+    .shell {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* 左侧导航栏 */
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fdf3dc 0%, #fbefd3 100%);
+      border-right: 1px solid #eedcba;
+      padding: 22px 14px 30px;
+      z-index: 20;
+    }
+
+    .side::-webkit-scrollbar {
+      width: 6px;
+    }
+    .side::-webkit-scrollbar-thumb {
+      background: #e6d3ac;
+      border-radius: 3px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 0 8px 16px;
+      border-bottom: 1px dashed #e8d6b2;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #f6b64f, #e2801f);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px -4px rgba(200, 130, 30, 0.55);
+    }
+
+    .brand b {
+      display: block;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .nav-g {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: #b08b52;
+      font-weight: 800;
+      padding: 13px 10px 6px;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink2);
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      margin-bottom: 1px;
+      border-left: 3px solid transparent;
+      transition: 0.16s;
+    }
+
+    .nav a:hover {
+      background: #fdf5e2;
+      color: var(--ink);
+    }
+
+    .nav a .idx {
+      font-size: 10px;
+      font-weight: 800;
+      color: #b99362;
+      min-width: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav a.on {
+      background: #fff8e8;
+      color: #8a4f12;
+      border-left-color: var(--sun);
+      font-weight: 700;
+    }
+
+    .nav a.on .idx {
+      color: var(--sun-d);
+    }
+
+    .nav a.sub {
+      font-size: 11.8px;
+      color: #96825f;
+      padding: 5px 10px 5px 30px;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .nav a.sub::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      width: 6px;
+      height: 1px;
+      background: #dcc79f;
+    }
+
+    .nav a.sub .cnt {
+      margin-left: auto;
+      font-size: 10px;
+      color: #bda98a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav a.sub.on {
+      color: #8a4f12;
+      background: #fdf3df;
+      font-weight: 700;
+    }
+
+    .nav a.sub.on::before {
+      background: var(--sun);
+      width: 8px;
+    }
+
+    .side-foot {
+      margin-top: 16px;
+      padding: 13px 10px 0;
+      border-top: 1px dashed #e8d6b2;
+      font-size: 11px;
+      color: var(--faint);
+      line-height: 1.65;
+    }
+
+    .side-foot b {
+      color: #8a7350;
+      font-weight: 700;
+    }
+
+    /* 主容器 */
+    main {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 34px 70px;
+    }
+
+    /* 顶部全局搜索栏 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--sh);
+      position: sticky;
+      top: 10px;
+      z-index: 15;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--faint);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink2);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .btn-mini:hover {
+      background: var(--sun-s);
+      color: var(--sun-d);
+      border-color: #e6c994;
+    }
+
+    .btn-mini.core-active {
+      background: linear-gradient(135deg, #e0912f, #c1741c);
+      color: #fff;
+      border-color: #c1741c;
+      box-shadow: 0 3px 10px -3px rgba(193, 116, 28, 0.5);
+    }
+
+    /* 顶部核心思想提炼矩阵（Key Takeaways） */
+    .takeaways {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid #edd9b0;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--sh);
+    }
+
+    .tk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .tk-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #7c4711;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tk-col {
+      background: var(--card2);
+      border: 1px solid var(--line2);
+      border-top: 3px solid var(--tc);
+      border-radius: 13px;
+      padding: 13px 14px;
+    }
+
+    .tk-col-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--tc);
+      letter-spacing: 0.04em;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tk-chip {
+      display: block;
+      text-align: left;
+      width: 100%;
+      background: #fffdf8;
+      border: 1px solid #efe3c8;
+      border-radius: 9px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: 0.16s;
+      color: var(--ink);
+    }
+
+    .tk-chip:hover {
+      border-color: var(--tc);
+      background: #fff8e8;
+      transform: translateY(-1px);
+    }
+
+    .tk-chip b {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .tk-chip span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    /* 历史复盘时间轴折叠优化 */
+    .brief-box {
+      margin-top: 14px;
+      background: #fff8e6;
+      border: 1px solid #eed9ad;
+      border-left: 3.5px solid #8a4f12;
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .brief-card {
+      background: #fffdf6;
+      border: 1px solid #f0e1c0;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 12.6px;
+      color: var(--ink2);
+      line-height: 1.72;
+    }
+
+    .brief-card .dt-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #8a4f12;
+      background: #fbe8c4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    details.history-log {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 4px 14px;
+    }
+
+    details.history-log summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 0;
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--sun-d);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    details.history-log summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* 跨年主题标签栏 */
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 10px 0 6px;
+      padding: 8px 12px;
+      background: var(--card2);
+      border: 1px dashed #e6d4b0;
+      border-radius: 12px;
+    }
+
+    .topic-bar-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .tchip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e8d8b8;
+      background: #fffdf7;
+      color: var(--ink2);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.14s;
+    }
+
+    .tchip:hover {
+      background: var(--sun-s);
+      color: var(--sun-d);
+    }
+
+    .tchip.active {
+      background: var(--clay);
+      color: #fff;
+      border-color: var(--clay);
+    }
+
+    /* 核心重磅徽章与卡片增强 */
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 17px 19px 15px;
+      box-shadow: var(--sh);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .item.is-core {
+      border-color: #e6c68a;
+      background: linear-gradient(180deg, #fffdf7 0%, #fffaf0 100%);
+    }
+
+    .core-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #8a4f12;
+      background: linear-gradient(135deg, #fde8be, #f8d490);
+      border: 1px solid #ecc57c;
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topic-mini {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--muted);
+      background: #f6eedc;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 7px;
+      margin-right: 4px;
+    }
+
+    .raw-body {
+      margin-top: 9px;
+      background: #fdf8ea;
+      border: 1px solid #f0e4c9;
+      border-left: 3px solid #eccb8f;
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-size: 13px;
+      color: #54442c;
+      line-height: 1.88;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    }
+
+    .copy-quote-btn {
+      margin-left: auto;
+      font-size: 10.5px;
+      color: var(--sun-d);
+      background: var(--sun-s);
+      border: 1px solid #edd9b4;
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .copy-quote-btn:hover {
+      background: #fbe4ba;
+    }
+
+    /* Toast 轻提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #3b3122;
+      color: #fffdf6;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(59, 49, 34, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 补充基础卡片、表格、排版与折叠样式，确保界面完整美观 */
+    .hidden-item {
+      display: none !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff8e6 0%, #fdefcd 58%, #fce7bb 100%);
+      border: 1px solid #f0dcb4;
+      border-radius: 20px;
+      padding: 28px 30px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--sh);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 178, 66, 0.34), rgba(246, 178, 66, 0) 68%);
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      font-weight: 800;
+      color: var(--sun-d);
+    }
+    .hero h1 {
+      margin: 8px 0 8px;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--brown);
+    }
+    .hero p {
+      margin: 0;
+      color: #7a6849;
+      font-size: 13.5px;
+      max-width: 680px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #fffdf6;
+      border: 1px solid #eedcb6;
+      color: #6d5b3f;
+    }
+    .badge b {
+      color: #8a4f12;
+    }
+    .badge.dot::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5f9e63;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    section {
+      scroll-margin-top: 68px;
+      margin-top: 42px;
+    }
+    .sec-head {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-kicker {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex: 0 0 auto;
+      background: var(--c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 6px 14px -8px var(--c);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .sec-head .desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+    .sec-head .tags {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .atag {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--c-s);
+      color: var(--c);
+      font-weight: 700;
+    }
+
+    .year-tabs,
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin: 14px 0 8px;
+    }
+    .ytab,
+    .filter-pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink2);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .ytab:hover,
+    .filter-pill:hover {
+      background: var(--sun-s);
+      color: var(--sun-d);
+    }
+    .ytab.active,
+    .filter-pill.on {
+      background: var(--sun);
+      color: #fff;
+      border-color: var(--sun);
+    }
+
+    .year-block {
+      scroll-margin-top: 68px;
+      margin-top: 22px;
+    }
+    .year-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, #fdf1d8, #fdf7e9 72%, rgba(253, 247, 233, 0));
+      border-left: 3px solid var(--sun);
+      border-radius: 0 10px 10px 0;
+    }
+    .year-head .yr {
+      font-size: 18px;
+      font-weight: 800;
+      color: #8a4f12;
+    }
+    .year-head .yr-meta {
+      font-size: 11.5px;
+      color: #a58f68;
+    }
+    .year-head .yr-src {
+      margin-left: auto;
+      font-size: 10.5px;
+      color: #bda98a;
+    }
+
+    .subhead {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      color: var(--ink);
+    }
+    .subhead::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--sun);
+    }
+    .subhead .hint {
+      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-left: 2px;
+    }
+
+    .cat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cat .cat-i {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--cc);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .cat .cat-d {
+      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--sh);
+    }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 11px;
+      flex-wrap: wrap;
+    }
+    .panel-top strong {
+      font-size: 14px;
+    }
+    .panel-top span {
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+    .stack {
+      display: flex;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #f5eeda;
+      border: 1px solid #eee0c2;
+    }
+    .stack.tall {
+      height: 42px;
+    }
+    .seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg.hatch {
+      background: repeating-linear-gradient(45deg, #f3ead3, #f3ead3 6px, #faf3e2 6px, #faf3e2 12px);
+      color: #a08e6c;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pill.amber {
+      background: var(--amber-s);
+      color: #a25c11;
+    }
+    .pill.clay {
+      background: var(--clay-s);
+      color: #9c4a2c;
+    }
+    .pill.vio {
+      background: #f1ebfa;
+      color: #6a4ba8;
+    }
+
+    .accounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-top: 13px;
+    }
+    .acct {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--c);
+      border-radius: 15px;
+      padding: 16px 17px 14px;
+      box-shadow: var(--sh);
+    }
+    .acct-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .acct-top h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .acct-top .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+    .acct-top .sh {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--c);
+    }
+    .acct .cap {
+      font-size: 11px;
+      color: var(--faint);
+      margin: 3px 0 11px;
+    }
+    .legend {
+      margin-top: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .legend div {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink2);
+    }
+    .lg-k {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sw {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+    .acct .note {
+      font-size: 11px;
+      color: var(--faint);
+      line-height: 1.58;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow-x: auto;
+      box-shadow: var(--sh);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 720px;
+    }
+    th {
+      background: #fdf6e6;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid #ece0c4;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line2);
+      color: var(--ink2);
+    }
+    tbody tr:hover {
+      background: #fffbf0;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .t-hold {
+      background: #f3ece0;
+      color: #7a6a52;
+    }
+    .t-add {
+      background: #e6f0fb;
+      color: #2660a8;
+    }
+    .t-cut {
+      background: #fbe8e0;
+      color: #a2542c;
+    }
+    .t-watch {
+      background: #eceae2;
+      color: #5d5a48;
+    }
+
+    .moves {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+    .move {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: var(--sh);
+    }
+    .move .d {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sun-d);
+    }
+    .move p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .item-h {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .item-h .n {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--c, var(--sun));
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .item-h h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1;
+      line-height: 1.4;
+    }
+    .item-h .when {
+      font-size: 10px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .item p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink2);
+      line-height: 1.7;
+    }
+
+    details.raw {
+      margin-top: 10px;
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+    }
+    details.raw summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sun-d);
+      padding: 3px 9px 3px 8px;
+      border-radius: 999px;
+      background: var(--sun-s);
+      border: 1px solid #f2dfbb;
+      user-select: none;
+    }
+    details.raw summary::-webkit-details-marker {
+      display: none;
+    }
+    .src-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      background: #f0d59c;
+      color: #8a4f12;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .chev {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-left: 4px solid #c99a52;
+      border-top: 3.5px solid transparent;
+      border-bottom: 3.5px solid transparent;
+      transition: transform 0.18s;
+      margin-left: 2px;
+    }
+    details[open] > summary .chev {
+      transform: rotate(90deg);
+    }
+    .raw-body p {
+      margin: 0 0 8px;
+    }
+    .raw-body p:last-of-type {
+      margin-bottom: 0;
+    }
+    .raw-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #a2906e;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .raw-meta a {
+      color: #b07a2a;
+      text-decoration: none;
+      border-bottom: 1px dotted #dcc08b;
+    }
+
+    .callout {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fdf5e0, #fbeac6);
+      border: 1px solid #eed9ad;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 12.8px;
+      color: #6b5535;
+      line-height: 1.75;
+    }
+    .warn {
+      margin-top: 12px;
+      background: #fdf1e6;
+      border: 1px solid #f0d6bd;
+      border-left: 3px solid #d9924e;
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 12.2px;
+      color: #7c5a38;
+      line-height: 1.7;
+    }
+
+    .kids {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kid {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--sh);
+      border-top: 3px solid var(--c);
+    }
+    .kid .who {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kid h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .kid .persona {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--clay-s);
+      color: var(--c);
+      font-weight: 700;
+    }
+    .kid p {
+      margin: 7px 0 0;
+      font-size: 12.3px;
+      color: var(--ink2);
+      line-height: 1.68;
+    }
+    .kid .q {
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: #96845f;
+      border-left: 2px solid #e7d4ae;
+      padding-left: 8px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .step {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: var(--sh);
+    }
+    .step .n {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--olive);
+    }
+    .step h3 {
+      margin: 3px 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .step p {
+      margin: 0;
+      font-size: 11.8px;
+      color: var(--ink2);
+    }
+    .arrow {
+      align-self: center;
+      color: #dfc493;
+      font-size: 15px;
+    }
+
+    .five {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+    .five div {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--sh);
+    }
+    .five .t {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .five .s {
+      font-size: 10.5px;
+      color: var(--faint);
+      margin-top: 3px;
+    }
+    .five div.key {
+      background: #fff3d9;
+      border-color: #eed3a2;
+    }
+    .five div.key .t {
+      color: #8a4f12;
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .duo .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 17px;
+      box-shadow: var(--sh);
+    }
+    .duo .box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .duo ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.3px;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+    .duo .box.old {
+      border-top: 3px solid #9aa88a;
+    }
+    .duo .box.new {
+      border-top: 3px solid var(--clay);
+    }
+
+    .teeter {
+      display: grid;
+      grid-template-columns: 1fr 58px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+    .teeter .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--sh);
+    }
+    .teeter .box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .teeter ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.2px;
+      color: var(--ink2);
+    }
+    .teeter .box.up {
+      border-top: 3px solid #d9822b;
+    }
+    .teeter .box.down {
+      border-top: 3px solid #7d7a66;
+    }
+    .teeter .axis {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .teeter .axis .tri {
+      font-size: 18px;
+      color: #c9a86c;
+    }
+    .teeter .axis .lbl {
+      writing-mode: vertical-rl;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: #ad9673;
+      padding: 6px 0 6px 7px;
+      border-left: 1px dashed #e2cfa8;
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-top: 12px;
+    }
+    .dbox {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 15px;
+      box-shadow: var(--sh);
+    }
+    .dbox .k {
+      font-size: 10.5px;
+      color: var(--faint);
+    }
+    .dbox .v {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brown);
+      margin-top: 2px;
+    }
+    .dbox .s {
+      font-size: 10.5px;
+      color: #ac9c80;
+      margin-top: 2px;
+    }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .quote {
+      background: linear-gradient(180deg, #fffdf6, #fdf6e4);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 16px 12px;
+      position: relative;
+      box-shadow: var(--sh);
+    }
+    .quote::before {
+      content: "”";
+      position: absolute;
+      right: 13px;
+      top: 2px;
+      font-size: 38px;
+      color: #f0dcb6;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .quote p {
+      margin: 0;
+      font-size: 13px;
+      color: #4a3d29;
+      line-height: 1.72;
+      padding-right: 12px;
+    }
+    .quote .from {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #ab9a7b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quote .from i {
+      width: 14px;
+      height: 1px;
+      background: #dcc79f;
+      display: inline-block;
+    }
+
+    .kt-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 4px;
+    }
+    .kt-head h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .kt-head .kt-meta {
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+    .kt-lead {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .kt-block {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--card);
+      margin: 0 0 11px;
+      overflow: hidden;
+    }
+    .kt-block > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      background: linear-gradient(90deg, var(--kt-s), #fffdf6);
+    }
+    .kt-block > summary::-webkit-details-marker {
+      display: none;
+    }
+    .kt-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: var(--kt-c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .kt-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .kt-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .kt-cnt {
+      font-size: 10.5px;
+      color: var(--kt-c);
+      background: var(--kt-s);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2px 9px;
+      font-weight: 700;
+    }
+    .kt-body {
+      padding: 12px 15px 15px;
+    }
+    .kt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .kt-item {
+      background: var(--card2);
+      border: 1px solid var(--line2);
+      border-left: 3px solid var(--kt-c);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .kt-ih {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .kt-ih .n {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--kt-c);
+      background: var(--kt-s);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .kt-ih b {
+      font-size: 12.5px;
+      flex: 1;
+    }
+    .kt-ih .refs a {
+      color: var(--kt-c);
+      text-decoration: none;
+      font-size: 10.5px;
+    }
+    .kt-note {
+      font-size: 11.2px;
+      color: var(--muted);
+      margin: 5px 0 0 26px;
+    }
+    .kt-src {
+      margin-top: 18px;
+      border-top: 1px dashed var(--line);
+      padding-top: 13px;
+    }
+    .kt-src h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .kt-src p {
+      margin: 0 0 10px;
+      font-size: 11px;
+      color: var(--faint);
+    }
+    .kt-src-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .kt-src-row {
+      display: flex;
+      gap: 7px;
+      align-items: baseline;
+      font-size: 11px;
+      color: var(--ink2);
+      background: var(--card2);
+      border: 1px solid var(--line2);
+      border-radius: 7px;
+      padding: 6px 9px;
+    }
+    .kt-src-row .k {
+      font-weight: 800;
+      color: var(--sun-d);
+    }
+    .kt-src-row .who {
+      color: var(--faint);
+      font-size: 10px;
+    }
+    .kt-src-row a {
+      color: var(--sun-d);
+      text-decoration: none;
+      margin-left: auto;
+    }
+
+    details.lib-year {
+      background: linear-gradient(180deg, #fffdf6, #fdf7e8);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 4px 6px 6px;
+      margin-bottom: 12px;
+      box-shadow: var(--sh);
+    }
+    details.lib-year > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+    }
+    details.lib-year > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.lib-year > summary .yr {
+      font-size: 17px;
+      font-weight: 800;
+      color: #8a4f12;
+    }
+    details.lib-year > summary .cnt {
+      font-size: 11px;
+      color: #a58f68;
+    }
+    details.lib-year > summary .hint {
+      margin-left: auto;
+      font-size: 10.5px;
+      color: #bda98a;
+    }
+    .lib-list {
+      padding: 2px 4px 4px;
+    }
+    .lib-item {
+      background: #fffdf7;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+    .lib-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lib-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .lib-item .dt {
+      font-size: 11px;
+      font-weight: 800;
+      color: #a25c11;
+      background: var(--amber-s);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .lib-item .tt {
+      font-size: 13.5px;
+      font-weight: 700;
+      flex: 1;
+    }
+    .lib-item .ln {
+      font-size: 10.5px;
+      color: var(--faint);
+    }
+    .lib-item[open] summary {
+      border-bottom: 1px dashed var(--line);
+    }
+    .lib-body {
+      padding: 15px 18px 18px;
+      font-size: 13px;
+      color: #4f4130;
+      line-height: 1.88;
+    }
+    .lib-body p {
+      margin: 0 0 10px;
+    }
+    .lib-body .meta {
+      font-size: 10.5px;
+      color: #a2906e;
+      background: #fdf8ea;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin: 0 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .lib-body .meta a {
+      color: #b07a2a;
+      text-decoration: none;
+      border-bottom: 1px dotted #dcc08b;
+    }
+
+    footer {
+      margin-top: 44px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      font-size: 11.5px;
+      color: var(--faint);
+      line-height: 1.75;
+    }
+    footer b {
+      color: #8a7350;
+    }
+    .disclaimer {
+      margin-top: 12px;
+      background: #fdf6e6;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 15px;
+      font-size: 11px;
+      color: #97866a;
+      line-height: 1.72;
+    }
+    .top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #eedcba;
+      background: #fffdf6;
+      color: #b0843f;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 6px 18px -8px rgba(150, 116, 54, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .top-btn.show {
+      display: flex;
+    }
+
+    @media (max-width: 1080px) {
+      .tk-grid,
+      .brief-grid,
+      .accounts,
+      .kids,
+      .grid2,
+      .quotes,
+      .duo,
+      .data-row,
+      .kt-grid,
+      .kt-src-grid {
+        grid-template-columns: 1fr;
+      }
+      .teeter {
+        grid-template-columns: 1fr;
+      }
+      .five {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+      .side {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #eedcba;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav a {
+        font-size: 12px;
+        padding: 6px 9px;
+        background: #fffdf6;
+        border: 1px solid #efe1c4;
+        border-left: 1px solid #efe1c4;
+      }
+      .nav a.sub {
+        padding: 5px 9px;
+      }
+      .nav a.sub::before {
+        display: none;
+      }
+      .nav-g {
+        width: 100%;
+        padding: 8px 4px 2px;
+      }
+      .wrap {
+        padding: 20px 16px 60px;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+      .hero h1 {
+        font-size: 25px;
+      }
+      .steps {
+        flex-direction: column;
+      }
+      .arrow {
+        transform: rotate(90deg);
+      }
+      .moves {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <div class="toast" id="toast">已复制到剪贴板</div>
+  <div class="shell">
+    <!-- 左侧目录导航 -->
+    <aside class="side">
+      <div class="brand">
+        <div class="avatar">玑</div>
+        <div>
+          <b>天玑 · 工作台</b>
+          <span>公众号「金渐成」</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-g">投资区</div>
+        <a href="#inv-pos" class="on"><span class="idx">01</span>投资仓位一览</a>
+        <a href="#inv-mind"><span class="idx">02</span>投资心得</a>
+        <a class="sub" href="#mind-2026">2026 年<span class="cnt">27+18+15</span></a>
+        <a class="sub" href="#mind-2025">2025 年<span class="cnt">8 条</span></a>
+        <a class="sub" href="#mind-2024">2024 年<span class="cnt">32 条</span></a>
+        <a class="sub" href="#mind-2023">2023 年<span class="cnt">7 条</span></a>
+        <a class="sub" href="#mind-2022">2022 年<span class="cnt">7 条</span></a>
+
+        <div class="nav-g">非投资区</div>
+        <a href="#kid"><span class="idx">03</span>育儿理念</a>
+        <a class="sub" href="#kt-zql">自驱力<span class="cnt">18 条</span></a>
+        <a class="sub" href="#kt-hqx">好奇心<span class="cnt">6 条</span></a>
+        <a class="sub" href="#kt-zzl">专注力<span class="cnt">9 条</span></a>
+        <a class="sub" href="#kt-xdl">行动力<span class="cnt">9 条</span></a>
+        <a class="sub" href="#kt-hxg">好习惯<span class="cnt">9 条</span></a>
+        <a class="sub" href="#kt-qtyx">亲子游戏<span class="cnt">7 条</span></a>
+        <a class="sub" href="#kid-2026">2026 年归档<span class="cnt">16 条</span></a>
+        <a class="sub" href="#kid-2024">2024 年归档<span class="cnt">12 条</span></a>
+        <a class="sub" href="#kid-2023">2023 年归档<span class="cnt">6 条</span></a>
+
+        <a href="#soc"><span class="idx">04</span>社会观察</a>
+        <a class="sub" href="#soc-2026">2026 年<span class="cnt">17 条</span></a>
+        <a class="sub" href="#soc-2025">2025 年<span class="cnt">4 条</span></a>
+        <a class="sub" href="#soc-2024">2024 年<span class="cnt">8 条</span></a>
+        <a class="sub" href="#soc-2023">2023 年<span class="cnt">8 条</span></a>
+        <a class="sub" href="#soc-2022">2022 年<span class="cnt">4 条</span></a>
+
+        <a href="#quote"><span class="idx">05</span>金句</a>
+        <a class="sub" href="#quote-2026">2026 年<span class="cnt">26 条</span></a>
+        <a class="sub" href="#quote-2025">2025 年<span class="cnt">6 条</span></a>
+        <a class="sub" href="#quote-2024">2024 年<span class="cnt">14 条</span></a>
+        <a class="sub" href="#quote-2023">2023 年<span class="cnt">8 条</span></a>
+        <a class="sub" href="#quote-2022">2022 年<span class="cnt">5 条</span></a>
+
+        <div class="nav-g">附录</div>
+        <a href="#src"><span class="idx">06</span>原文库</a>
+        <a class="sub" href="#src-2026">2026 年<span class="cnt">14 篇</span></a>
+        <a class="sub" href="#src-2025">2025 年<span class="cnt">1 篇</span></a>
+        <a class="sub" href="#src-2024">2024 年<span class="cnt">6 篇</span></a>
+        <a class="sub" href="#src-2023">2023 年<span class="cnt">3 篇</span></a>
+        <a class="sub" href="#src-2022">2022 年<span class="cnt">1 篇</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div>数据截至 <b>2026-12-11</b></div>
+        <div>覆盖 <b>25</b> 篇文章（2022-11 ~ 2026-12）</div>
+        <div>更新方式 <b>收到即改</b></div>
+        <div style="margin-top: 7px">点标题下方「原文」展开该条原话；顶部搜索框支持跨板块实时检索。</div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main>
+      <div class="wrap">
+        <!-- 顶部增强工具栏：全局检索 & 一键折叠控制 -->
+        <div class="topbar">
+          <div class="search-box">
+            <span style="color: var(--sun-d); font-weight: 800">🔍</span>
+            <input
+              type="text"
+              id="globalSearch"
+              placeholder="全局检索：输入标的（如 英伟达、大饼、美债）、育儿主题或金句关键词..."
+            />
+            <span id="searchStatus" style="font-size: 11px; color: var(--faint); white-space: nowrap"></span>
+          </div>
+          <div class="top-actions">
+            <button class="btn-mini" id="coreOnlyBtn" title="仅保留作者反复强调的底层核心思想条目">⭐ 仅看核心重磅</button>
+            <button class="btn-mini" id="toggleAllDetailsBtn" title="展开或收起页面内所有原话卡片">展开全部原话</button>
+            <button class="btn-mini" id="resetSearchBtn" style="display: none">清除筛选</button>
+          </div>
+        </div>
+
+        <!-- Hero 卡片 -->
+        <header class="hero">
+          <div class="eyebrow">投资 · 育儿 · 社会观察｜个人跟踪工作台</div>
+          <h1>天玑的<em>仓位地图</em>与<em>育儿账本</em></h1>
+          <p>一份能反复翻的版本：仓位按账户拆，心得按年份和主题交叉检索，观点后面挂着荧光高亮原话，原文按年份归档。</p>
+          <div class="badges">
+            <span class="badge">三账户 <b>46 : 25 : 29</b></span>
+            <span class="badge">下跌前仓位 <b>6.5 成</b> · 现金 34.5%</span>
+            <span class="badge">稳健宽基 <b>69%</b></span>
+            <span class="badge">大饼 <b>3%</b>（口径见 01）· 加密内 <b>6 成</b> · 现价 4.7 万</span>
+            <span class="badge">稳健账户 <b>调仓完成</b>（12-09）</span>
+            <span class="badge dot">收到新文章即更新</span>
+          </div>
+        </header>
+
+        <!-- 10秒抓重点：作者核心思想提炼矩阵 -->
+        <section class="takeaways" style="margin-top: 18px">
+          <div class="tk-head">
+            <h2>⚡ 10 秒看懂天玑底层思想钢印</h2>
+            <span style="font-size: 11.5px; color: var(--faint)">点击任意卡片，自动定位并高亮相关原话</span>
+          </div>
+          <div class="tk-grid">
+            <div class="tk-col" style="--tc: var(--clay)">
+              <div class="tk-col-title"><span>一、投资四条铁律</span><span>INVESTMENT</span></div>
+              <div class="tk-list">
+                <button class="tk-chip" data-jump-kw="应对 > 预测">
+                  <b>1. 应对 &gt; 预测，拒绝刻舟求剑</b>
+                  <span>黑天鹅不可测，用动态发展眼光应对</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="不返贫">
+                  <b>2. 人到中年不返贫是首要前提</b>
+                  <span>先筑厚防守安全垫，再谈进攻收益率</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="理解生意">
+                  <b>3. 投资的本质是理解生意</b>
+                  <span>选「要么第一，要么唯一」的行业龙头</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="仓位管理">
+                  <b>4. 仓位管理是一切的核心与精髓</b>
+                  <span>满仓上杠杆不是投资，是「拼命」</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tk-col" style="--tc: var(--amber)">
+              <div class="tk-col-title"><span>二、资产配置三原则</span><span>ALLOCATION</span></div>
+              <div class="tk-list">
+                <button class="tk-chip" data-jump-kw="跷跷板">
+                  <b>1. 科技巨头 ⇄ 防守资产跷跷板</b>
+                  <span>中间放标普500 / 纳指100宽基做轴</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="流动性决定财富韧性">
+                  <b>2. 流动性决定财富韧性</b>
+                  <span>常备 34.5% 现金储备，下跌即是放大器</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="看钱的流向">
+                  <b>3. 看全球资金与人才流向选场地</b>
+                  <span>牛长熊短长期在场，远离融资市与中概</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tk-col" style="--tc: var(--olive)">
+              <div class="tk-col-title"><span>三、育儿与家庭三支柱</span><span>FAMILY &amp; KIDS</span></div>
+              <div class="tk-list">
+                <button class="tk-chip" data-jump-kw="家庭基金">
+                  <b>1. 真钱、真参与、真盈亏</b>
+                  <span>家庭基金让孩子早早感受风险与人性</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="信任与尊重">
+                  <b>2. 信任尊重是土壤，情绪稳定是前提</b>
+                  <span>好好说话是最好的风水，唠叨是语言暴力</span>
+                </button>
+                <button class="tk-chip" data-jump-kw="目标感">
+                  <b>3. 激活目标感，做好每件小事</b>
+                  <span>少年立标对抗惰性引力，卓越是一种习惯</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 01 投资仓位一览 ================= -->
+        <section id="inv-pos" style="--c: var(--amber); --c-s: var(--amber-s)">
+          <div class="sec-head">
+            <div class="sec-kicker">01</div>
+            <div>
+              <h2>投资仓位一览</h2>
+              <p class="desc">先看三个账户怎么分，再看每个账户里装了什么。</p>
+            </div>
+            <div class="tags"><span class="atag">投资区</span></div>
+          </div>
+
+          <!-- 三账户相对占比堆叠条形图 -->
+          <div class="panel" style="margin-top: 16px">
+            <div class="panel-top">
+              <strong>三账户相对占比</strong>
+              <span>2026-11-24 披露，12-06 ~ 12-11 更新账户内部结构与调仓状态</span>
+            </div>
+            <div class="stack tall">
+              <div class="seg" style="width: 46%; background: #d9822b" title="进取型账户 46%">进取 46%</div>
+              <div class="seg" style="width: 25%; background: #3f77b8" title="稳健型账户 25%">稳健 25%</div>
+              <div class="seg" style="width: 29%; background: #7d7a66" title="防守型账户 29%">防守 29%</div>
+            </div>
+            <div style="display: flex; gap: 9px; flex-wrap: wrap; margin-top: 11px; align-items: center">
+              <span class="pill vio">
+                大饼 3% · <b>口径冲突已加注</b>（11-30 称「总资产」、12-11 称「投资资产」）· 加密内部 6 成（12-08）· 现价 4.7 万（12-11，成本 4.58 万）
+              </span>
+              <span style="font-size: 11.5px; color: var(--faint)">三账户相加 100%；大饼归哪个账户原文没说，所以不并进这条</span>
+            </div>
+
+            <details class="raw">
+              <summary><span class="src-tag">原文</span>他怎么说账户比例与口径对比<i class="chev"></i></summary>
+              <div class="raw-body">
+                <p>「目前进取型、稳健型、防守型的占比已经失衡，46%:25%:29%，后期修复涨幅后，还会进一步失衡，需要做再平衡，减仓科技股后的资金，再加仓防守型账户的持仓，做到两头相对均衡些。」（11-24《真刺激~》）</p>
+                <p>大饼部分：「这部分资金只占总资产的3%，放在那吃息一年，一直都有记录。」（11-30《再出发~》）</p>
+                <p>12-06 更新：「我在加密上的投入只占总投资的3%……仓位从10%增长到35%+，后面还有4个节点未触发。」——35%+ 是加密这部分内部的仓位口径，不是总资产。</p>
+                <p>整体仓位口径：「这轮下跌前做到了6.5成仓，现金储备34.5%。」（12-06《又是亏钱的一天~》）</p>
+                <p>12-07 更新：「大饼昨天上午只有35%的仓位，感觉太低了些，有踏空的风险，于是右侧新增一笔买入，将仓位增至60%，目前成本线在4.58万美元。余下的40%仓位，慢慢等机会。」——60% / 40% 仍是加密投入内部口径。</p>
+                <p>12-09 更新：「稳健型账户的调仓已经完成；进取型不变，防守型很干净、纯粹。这轮下跌，创新高的现金储备起到了很好的缓冲作用，现在持仓体量更大，结构也更合理。嗯，流动性决定财富韧性。」</p>
+                <p><b>12-11 口径加注：</b>原文「我只适当配置投资资产的3%，纯现货，作为投资版图的卫星」——与 11-30「这部分资金只占总资产的3%」说法不同，<b>两种口径并列保留，不覆盖、不推算</b>。同文「大饼跌6.8%，回落至4.7万美元」；加密内部 6 成、成本 4.58 万是 12-08 旧口径，本篇未更新。</p>
+                <div class="raw-meta">
+                  <span>《真刺激~》2026-11-24 · 《再出发~》11-30 · 《又是亏钱的一天~》12-06 · 《乡音难改~》12-07 · 《鬼故事又来了~》12-08 · 《一念即是命运~》12-09 · 《药不能停~》12-11</span>
+                  <a href="https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ" target="_blank" rel="noopener">原文链接 ↗</a>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 三栏账户结构卡片 -->
+          <div class="accounts">
+            <div class="acct" style="--c: #d9822b">
+              <div class="acct-top">
+                <h3><i class="dot"></i>进取型</h3>
+                <span class="sh">46%</span>
+              </div>
+              <div class="cap">个股为主，英伟达一家独大</div>
+              <div class="stack">
+                <div class="seg" style="width: 43%; background: #d9822b">英伟达 43%</div>
+                <div class="seg" style="width: 30%; background: #e8a45f">另3只 ≥30%</div>
+                <div class="seg hatch" style="width: 27%">其余</div>
+              </div>
+              <div class="legend">
+                <div><span class="lg-k"><i class="sw" style="background: #d9822b"></i>英伟达</span><b>43%+（11-24）</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #e8a45f"></i>台积电 / 微软 / 谷歌</span><b>各 &gt;10%*</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #ddd2bd"></i>其余个股</span><b>3–4.5% / &lt;1%</b></div>
+              </div>
+              <div class="note">
+                12-01 只更新“4 只个股 &gt;10%”，没逐一点名；名单按 11-24 前四大重仓对应。中间 30% 是“另 3 只各 &gt;10%”的下限。<b>12-06：</b>四大重仓同跌，今年账面浮盈跌破 10%；48 个挂单点位未触发（多数买入），设置好后不再看盘。
+              </div>
+            </div>
+
+            <div class="acct" style="--c: #3f77b8">
+              <div class="acct-top">
+                <h3><i class="dot"></i>稳健型</h3>
+                <span class="sh">25%</span>
+              </div>
+              <div class="cap">宽基为主，承接防守账户迁出的个股</div>
+              <div class="stack">
+                <div class="seg" style="width: 69%; background: #3f77b8">宽基 69%</div>
+                <div class="seg hatch" style="width: 31%">其他 31%</div>
+              </div>
+              <div class="legend">
+                <div><span class="lg-k"><i class="sw" style="background: #3f77b8"></i>美股宽基</span><b>69%（12-01）</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #ddd2bd"></i>消费+医疗+现金</span><b>31%</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #87a8d8"></i>修复后目标</span><b>78–80%</b></div>
+              </div>
+              <div class="note">
+                载体：QQQ、VOO 主力，SPY（早期买入+期权）、RSP（等权分散）、TQQQ（≤1.5%）。11-24 曾说 75%、预计 &gt;85%，与 12-01 的 69% 有口径差，历史值保留。<b>12-09：</b>稳健型账户调仓完成；12-06 曾披露今年浮盈维持 14%+。
+              </div>
+            </div>
+
+            <div class="acct" style="--c: #7d7a66">
+              <div class="acct-top">
+                <h3><i class="dot"></i>防守型</h3>
+                <span class="sh">29%</span>
+              </div>
+              <div class="cap">目标很纯：美债 + 美债ETF + 伯克希尔</div>
+              <div class="stack" style="border-style: dashed">
+                <div class="seg" style="width: 100%; background: #7d7a66">目标结构 100% · 12-09 干净纯粹</div>
+              </div>
+              <div class="legend">
+                <div><span class="lg-k"><i class="sw" style="background: #7d7a66"></i>美债（长/中/短）</span><b>最终核心</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #9b9782"></i>美债ETF</span><b>最终核心</b></div>
+                <div><span class="lg-k"><i class="sw" style="background: #b9b5a0"></i>伯克希尔</span><b>保留</b></div>
+              </div>
+              <div class="note">
+                11-30 启动调整：2 只个股各减 30%，其余移入稳健账户；美债是最大持仓，本轮曾套现不少。<b>12-06：</b>今年账面浮盈 12% 左右（伯克希尔和可口可乐带动）。<b>12-09：</b>确认防守型已变得很干净、纯粹。
+              </div>
+            </div>
+          </div>
+
+          <!-- 跷跷板动态平衡机制图 -->
+          <div class="panel" style="margin-top: 14px">
+            <div class="panel-top">
+              <strong>跷跷板：钱在两端之间搬</strong>
+              <span>2026-12-02 首次把整套轮动讲完整</span>
+            </div>
+            <div class="teeter">
+              <div class="box up">
+                <h4><span class="pill amber">进攻端</span>科技巨头</h4>
+                <ul>
+                  <li>猛涨时：减仓，把资金搬走</li>
+                  <li>暴跌时：不割肉，加仓</li>
+                  <li>修复到一定阶段：适当减仓降成本</li>
+                </ul>
+              </div>
+              <div class="axis">
+                <span class="tri">⇄</span>
+                <span class="lbl">宽基ETF做轴</span>
+              </div>
+              <div class="box down">
+                <h4><span class="pill" style="background: #efeee7; color: #5c5a4b">防守端</span>低风险资产</h4>
+                <ul>
+                  <li>红利股ETF、可口可乐</li>
+                  <li>伯克希尔、美债</li>
+                  <li>优质保险</li>
+                </ul>
+              </div>
+            </div>
+            <div class="note" style="margin-top: 10px; font-size: 11.5px; color: var(--muted)">
+              机制：科技猛涨 → 减仓的钱买防守型资产（此时它们大多便宜）→ 科技跌下来、避险资金涌进防守型资产把它们推高 → 减仓防守型资产去抄底科技。原文：「就像跷跷板的两端，起起落落，中间放宽基指数ETF等稳健型资产做轴就行。」
+            </div>
+          </div>
+
+          <!-- 精简重构：最新复盘置顶 + 历史行情折叠时间轴 -->
+          <div class="brief-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px">
+              <strong style="font-size: 13.5px; color: #7d4a14">📌 最新盘面与仓位简报（12-09 ~ 12-11）</strong>
+              <span style="font-size: 11px; color: var(--muted)">12-04 声明：已将详细投资记录转移至 AI，公众号仅作宏观与结构校准</span>
+            </div>
+            <div class="brief-grid">
+              <div class="brief-card">
+                <span class="dt-badge">12-11 最新宏观与口径</span>
+                <div>标普500 <mark class="hl">−2.91%</mark>、纳指 <mark class="hl">−3%</mark>，11 板块全跌，VIX 飙升 27%；核心 CPI 升至 <mark class="hl">2.9%</mark>，10 年美债收益率一度 <mark class="hl">4.99%</mark>（压制股票估值的隐性天花板）。大饼跌 6.8% 至 <mark class="hl">4.7 万美元</mark>，只留 <mark class="hl">3% 纯现货</mark>卫星仓（口径由「总资产」变「投资资产」，两说并列）。</div>
+              </div>
+              <div class="brief-card">
+                <span class="dt-badge">12-09 账户调仓完成</span>
+                <div><mark class="hl">稳健型账户调仓完成</mark>；进取型不变，防守型「很干净、纯粹」。本轮下跌中，创新高的现金储备起到极佳缓冲作用，现在<mark class="hl">持仓体量更大、结构更合理</mark>——「流动性决定财富韧性」。</div>
+              </div>
+            </div>
+
+            <details class="history-log">
+              <summary><i class="chev"></i>展开 12-02 ~ 12-08 期间 6 次行情与调仓细节记录</summary>
+              <div style="padding-bottom: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.3px; color: var(--ink2)">
+                <div><b>12-08：</b>特斯拉合并告吹跌 10%（持仓 &lt;1%，460–490 已减绝大部分）；英伟达 −5.7%+，最后一个防守节点改分拆式应对；博通/AMD 纯负成本；大饼反弹至 4.72 万（6 成仓、成本 4.58 万）；汇率出手线移至 6.6 左右。</div>
+                <div><b>12-07：</b>美股将进入 <b>23×5</b> 交易模式；大饼右侧加仓至 <b>60%</b>（成本 4.58 万美元）；标普500 找点位再买一笔；调研 149.3 万份样本显示加群操作不当概率高达 9 成。</div>
+                <div><b>12-06：</b>芯片股暴跌（英伟达 -7.8%、博通/AMD -8%）；港股唯一持仓加仓（浮亏 7.5%）；大饼按节奏加至 35%+；进取账户 48 个挂单点位未触发；下跌前 <b>6.5 成仓、现金 34.5%</b>。</div>
+                <div><b>12-04：</b>网络安全龙头从 180–190 涨至 460+，明确记「错过了」；在看非龙头优质企业但未下手；宣布投资记录转移至 AI。</div>
+                <div><b>12-03：</b>按兵不动等机会点；大饼单日暴跌超 12%（最低 5.22 万美元），已建 10%、余 90% 未打。</div>
+                <div><b>12-02：</b>三大账户<b>已无个股处于浮亏状态</b>（甲骨文反弹转正）；基本面恶化清仓诺和诺德、保留礼来。</div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 持仓明细可筛选/搜索数据表 -->
+          <div class="subhead">
+            持仓明细
+            <span class="hint">支持按账户、状态筛选及关键字过滤；「未披露」＝原文没给数字，不等于零</span>
+          </div>
+
+          <div class="table-tools" id="posFilters">
+            <button class="filter-pill on" data-filter="all">全部标的 (22)</button>
+            <button class="filter-pill" data-filter="进取">进取账户</button>
+            <button class="filter-pill" data-filter="稳健">稳健账户</button>
+            <button class="filter-pill" data-filter="防守">防守账户</button>
+            <button class="filter-pill" data-filter="独立">独立/跨账户/国际</button>
+            <input
+              type="text"
+              id="posSearchInput"
+              placeholder="过滤标的名称或备注..."
+              style="
+                margin-left: auto;
+                padding: 4px 10px;
+                border-radius: 999px;
+                border: 1px solid var(--line);
+                background: var(--card);
+                font-size: 11.5px;
+                outline: none;
+                min-width: 180px;
+              "
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table id="posTable">
+              <thead>
+                <tr>
+                  <th>标的 / 板块</th>
+                  <th>账户</th>
+                  <th>占比</th>
+                  <th>口径与日期</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-acct="进取">
+                  <td><b>英伟达</b></td>
+                  <td>进取</td>
+                  <td><b>43%+</b></td>
+                  <td>占进取账户（11-24，12-06 未更新）</td>
+                  <td><span class="tag t-add">12-08 跌 5.7%+ · 最后一个防守节点改分拆式应对</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>台积电</b></td>
+                  <td>进取</td>
+                  <td>&gt;10%</td>
+                  <td>占进取账户（前四）</td>
+                  <td><span class="tag t-watch">12-08 跌 4.9% · 与英伟达高度相关</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>微软</b></td>
+                  <td>进取</td>
+                  <td>&gt;10%</td>
+                  <td>占进取账户（前四）</td>
+                  <td><span class="tag t-watch">12-06 跌 2–4.7% · 持仓够多不补</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>谷歌</b></td>
+                  <td>进取</td>
+                  <td>&gt;10%</td>
+                  <td>占进取账户（前四）</td>
+                  <td><span class="tag t-watch">12-06 跌 2–4.7% · 前期已补回仓位</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>特斯拉</b></td>
+                  <td>进取</td>
+                  <td>&lt;1%</td>
+                  <td>占进取账户（12-08 更新）</td>
+                  <td><span class="tag t-cut">12-08 合并告吹跌 10% · 460–490 已减绝大部分</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>博通 / AMD</b></td>
+                  <td>进取</td>
+                  <td>未披露</td>
+                  <td>12-08 披露</td>
+                  <td><span class="tag t-hold">高位已减仓 · 纯负成本持仓（AMD 几乎踩最高点）</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>亚马逊</b></td>
+                  <td>进取</td>
+                  <td>未披露</td>
+                  <td>—</td>
+                  <td><span class="tag t-cut">高位减仓，未补回</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>Meta</b></td>
+                  <td>进取</td>
+                  <td>未披露</td>
+                  <td>—</td>
+                  <td><span class="tag t-add">已补回</span></td>
+                </tr>
+                <tr data-acct="进取">
+                  <td><b>SpaceX</b></td>
+                  <td>进取</td>
+                  <td>未披露</td>
+                  <td>2022 年 300 万美元买入</td>
+                  <td><span class="tag t-hold">涨 8–9 倍，未加</span></td>
+                </tr>
+                <tr data-acct="未注明">
+                  <td><b>甲骨文</b></td>
+                  <td>未注明</td>
+                  <td>未披露</td>
+                  <td>—</td>
+                  <td><span class="tag t-add">原本唯一浮亏，已反弹转正</span></td>
+                </tr>
+                <tr data-acct="未注明">
+                  <td><b>礼来</b></td>
+                  <td>未注明</td>
+                  <td>未披露</td>
+                  <td>—</td>
+                  <td><span class="tag t-hold">留着 · 清仓诺和诺德</span></td>
+                </tr>
+                <tr data-acct="未注明">
+                  <td><b>诺和诺德</b></td>
+                  <td>未注明</td>
+                  <td>已清仓</td>
+                  <td>12-02 披露</td>
+                  <td><span class="tag t-cut">基本面恶化，反弹后清仓</span></td>
+                </tr>
+                <tr data-acct="稳健">
+                  <td><b>美股宽基</b><br /><span style="color: var(--faint); font-size: 10.5px">QQQ / VOO / SPY / RSP / TQQQ</span></td>
+                  <td>稳健</td>
+                  <td><b>69%</b></td>
+                  <td>占稳健账户（12-01）</td>
+                  <td><span class="tag t-watch">12-09 调仓完成 · 标普500 找点位再加一笔</span></td>
+                </tr>
+                <tr data-acct="稳健">
+                  <td><b>消费龙头 / 医疗龙头</b></td>
+                  <td>稳健</td>
+                  <td>未披露</td>
+                  <td>含在剩余 31%</td>
+                  <td><span class="tag t-hold">12-06 涨幅不错</span></td>
+                </tr>
+                <tr data-acct="稳健">
+                  <td><b>麦当劳</b></td>
+                  <td>稳健 / 消费</td>
+                  <td>未披露</td>
+                  <td>12-06 披露，大跌时捞了点</td>
+                  <td><span class="tag t-add">今年唯一捞到的消费龙头</span></td>
+                </tr>
+                <tr data-acct="稳健">
+                  <td><b>联合健康</b></td>
+                  <td>稳健 / 医疗</td>
+                  <td>未披露</td>
+                  <td>—</td>
+                  <td><span class="tag t-cut">一度跌破 320</span></td>
+                </tr>
+                <tr data-acct="防守">
+                  <td><b>美债</b></td>
+                  <td>防守</td>
+                  <td>未披露</td>
+                  <td>账户最大持仓</td>
+                  <td><span class="tag t-cut">套现不少 · 12-09 防守账户干净纯粹</span></td>
+                </tr>
+                <tr data-acct="防守">
+                  <td><b>美债ETF / 伯克希尔 / 可口可乐</b></td>
+                  <td>防守</td>
+                  <td>未披露</td>
+                  <td>目标结构（可口可乐部分拟并入稳健）</td>
+                  <td><span class="tag t-add">12-06 带动账户浮盈 12%</span></td>
+                </tr>
+                <tr data-acct="未注明">
+                  <td><b>腾讯</b></td>
+                  <td>未注明</td>
+                  <td>未披露</td>
+                  <td>15 倍 PE 以内</td>
+                  <td><span class="tag t-hold">负成本，仅加仓部分浮亏</span></td>
+                </tr>
+                <tr data-acct="国际账户">
+                  <td><b>港股唯一持仓个股</b></td>
+                  <td>国际账户</td>
+                  <td>未披露</td>
+                  <td>12-06 披露，下跌中加仓</td>
+                  <td><span class="tag t-add">浮亏 7.5% · 等筑底信号</span></td>
+                </tr>
+                <tr data-acct="国际账户">
+                  <td><b>日经 / 富时100</b></td>
+                  <td>国际账户</td>
+                  <td>未披露</td>
+                  <td>12-06 披露，回撤修复</td>
+                  <td><span class="tag t-hold">浮盈达到预期</span></td>
+                </tr>
+                <tr data-acct="独立">
+                  <td><b>大饼</b></td>
+                  <td>独立</td>
+                  <td><b>3%</b>，加密内 <b>6 成</b></td>
+                  <td><b>口径冲突：</b>11-30「总资产」／12-11「投资资产」</td>
+                  <td><span class="tag t-add">现价 4.7 万（12-11 跌 6.8%）· 成本 4.58 万 · 余 4 成</span></td>
+                </tr>
+                <tr data-acct="跨账户">
+                  <td><b>总仓位 / 现金（下跌前）</b></td>
+                  <td>整体</td>
+                  <td><b>6.5 成 / 34.5%</b></td>
+                  <td>总资产口径（12-06）</td>
+                  <td><span class="tag t-hold">从习惯 7 成 → 6.2 成 → 下跌前 6.5 成</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 最近动作时间线网格 -->
+          <div class="subhead">最近动作时间线</div>
+          <div class="moves">
+            <div class="move">
+              <div class="d">11-24</div>
+              <p>英伟达占比 43%+、持股创新高；三账户 46:25:29 已失衡，后期要再平衡。</p>
+            </div>
+            <div class="move">
+              <div class="d">11-26</div>
+              <p>现金储备 13%，其中 6% 回短债；高位减仓的个股多数已补回，亚马逊没补。</p>
+            </div>
+            <div class="move">
+              <div class="d">11-30</div>
+              <p>2 只个股各减 30%，钱进短债；防守账户启动长期调整，最终只留三件套。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-01</div>
+              <p>稳健宽基回升至 69%；消费、医疗未动；准备新增板块承接防守个股。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-02</div>
+              <p>标普涨 0.81%、纳指涨 1.31%；后悔标普 500 跌太少没买够。持仓已无个股浮亏，诺和诺德清仓、留礼来。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-03</div>
+              <p>按兵不动等机会点；大饼暴跌超 12%（最低 5.22 万美元），已建 10%、余 90% 未打。网络安全大涨，记「错过了」。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-04</div>
+              <p>网络安全龙头从 180–190 涨到 460+，再次记「错过」。在看非龙头优质企业但没下手。宣布投资记录转移到 AI。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-06</div>
+              <p>英伟达 -7.8%、博通/AMD -8%，等上次没买到的最后一笔。港股个股加仓（浮亏 7.5%）；大饼加到 35%+；下跌前 6.5 成仓、现金 34.5%。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-07</div>
+              <p>大饼右侧加仓，加密内部仓位 35%→60%，成本线 4.58 万美元，余 40% 待机；标普500 找合适点位再买一笔；美股加仓后攻强守弱。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-08</div>
+              <p>特斯拉 −10%（合并告吹，持仓 &lt;1%）、英伟达 −5.7%+（最后一个防守节点改分拆式应对）、博通/AMD 纯负成本；汇率出手线移到 6.6 左右。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-09</div>
+              <p>稳健型账户调仓完成、进取型不变、防守型干净纯粹；创新高的现金储备缓冲下跌，持仓体量更大、结构更合理。</p>
+            </div>
+            <div class="move">
+              <div class="d">12-11</div>
+              <p>标普 −2.91%、纳指 −3%、11 板块全跌、VIX +27%；核心 CPI 2.9%、10 年美债 4.99%。大饼跌 6.8% 至 4.7 万美元，只留 3% 纯现货卫星仓。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 02 投资心得 ================= -->
+        <section id="inv-mind" style="--c: var(--clay); --c-s: var(--clay-s)">
+          <div class="sec-head">
+            <div class="sec-kicker">02</div>
+            <div>
+              <h2>投资心得</h2>
+              <p class="desc">支持按年份、类型（心法/技巧/功课）及跨年主题标签多维交叉筛选，快速抓取作者观点演变。</p>
+            </div>
+            <div class="tags"><span class="atag">投资区</span></div>
+          </div>
+
+          <!-- 年份切换标签栏 -->
+          <div class="year-tabs" data-target="inv-mind">
+            <button class="ytab active" data-year="all">全部年份 (114)</button>
+            <button class="ytab" data-year="2026">2026 年 (60)</button>
+            <button class="ytab" data-year="2025">2025 年 (8)</button>
+            <button class="ytab" data-year="2024">2024 年 (32)</button>
+            <button class="ytab" data-year="2023">2023 年 (7)</button>
+            <button class="ytab" data-year="2022">2022 年 (7)</button>
+          </div>
+
+          <!-- 跨年主题标签筛选条 -->
+          <div class="topic-bar" id="mindTopicBar">
+            <span class="topic-bar-label">跨年主题：</span>
+            <button class="tchip active" data-topic="all">全部主题</button>
+            <button class="tchip" data-topic="仓位与风控">#仓位与风控</button>
+            <button class="tchip" data-topic="周期与宏观">#周期与宏观</button>
+            <button class="tchip" data-topic="选股与估值">#选股与估值</button>
+            <button class="tchip" data-topic="反人性与心态">#反人性与心态</button>
+            <button class="tchip" data-topic="资产配置与出海">#资产配置与出海</button>
+          </div>
+
+          <!-- 2026 投资心得 -->
+          <div class="year-block" id="mind-2026" data-year-block="2026">
+            <div class="year-head">
+              <span class="yr">2026</span>
+              <span class="yr-meta">60 条 · 心法 27 / 技巧 18 / 功课 15</span>
+              <span class="yr-src">来源：14 篇文章（09-17 ~ 12-11）</span>
+            </div>
+
+            <div class="cat" style="--cc: var(--clay)">
+              <span class="cat-i">心法</span>先想清楚的事<span class="cat-d">决定要不要做、敢不敢做、做到什么程度</span>
+            </div>
+            <div class="grid2" id="mind-2026-xinfa"></div>
+
+            <div class="cat" style="--cc: var(--amber)">
+              <span class="cat-i">技巧</span>落到盘面上的动作<span class="cat-d">买卖点、仓位、节奏怎么排</span>
+            </div>
+            <div class="grid2" id="mind-2026-jiqiao"></div>
+
+            <div class="cat" style="--cc: var(--olive)">
+              <span class="cat-i">功课</span>不下单时也要做的事<span class="cat-d">研究周期、校准信息源、记录与复盘</span>
+            </div>
+            <div class="grid2" id="mind-2026-gongke"></div>
+
+            <div class="callout">
+              <b>他一年的框架，一句话：</b>先不返贫，再谈收益；先防守，再进攻；先应对，再预测。控风险排第一，收益不是首要考虑因素。
+            </div>
+          </div>
+
+          <!-- 2025 投资心得 -->
+          <div class="year-block" id="mind-2025" data-year-block="2025">
+            <div class="year-head">
+              <span class="yr">2025</span>
+              <span class="yr-meta">8 条 · 心法 3 / 技巧 3 / 功课 2</span>
+              <span class="yr-src">来源：1 篇文章（09-09）</span>
+            </div>
+            <div class="cat" style="--cc: var(--clay)"><span class="cat-i">心法</span>先想清楚的事</div>
+            <div class="grid2" id="mind-2025-xinfa"></div>
+            <div class="cat" style="--cc: var(--amber)"><span class="cat-i">技巧</span>落到盘面上的动作</div>
+            <div class="grid2" id="mind-2025-jiqiao"></div>
+            <div class="cat" style="--cc: var(--olive)"><span class="cat-i">功课</span>不下单时也要做的事</div>
+            <div class="grid2" id="mind-2025-gongke"></div>
+          </div>
+
+          <!-- 2024 投资心得 -->
+          <div class="year-block" id="mind-2024" data-year-block="2024">
+            <div class="year-head">
+              <span class="yr">2024</span>
+              <span class="yr-meta">32 条 · 心法 12 / 技巧 12 / 功课 8</span>
+              <span class="yr-src">来源：5 篇文章（06-07 ~ 11-25）</span>
+            </div>
+            <div class="cat" style="--cc: var(--clay)"><span class="cat-i">心法</span>先想清楚的事</div>
+            <div class="grid2" id="mind-2024-xinfa"></div>
+            <div class="cat" style="--cc: var(--amber)"><span class="cat-i">技巧</span>落到盘面上的动作</div>
+            <div class="grid2" id="mind-2024-jiqiao"></div>
+            <div class="cat" style="--cc: var(--olive)"><span class="cat-i">功课</span>不下单时也要做的事</div>
+            <div class="grid2" id="mind-2024-gongke"></div>
+          </div>
+
+          <!-- 2023 投资心得 -->
+          <div class="year-block" id="mind-2023" data-year-block="2023">
+            <div class="year-head">
+              <span class="yr">2023</span>
+              <span class="yr-meta">7 条 · 心法 3 / 技巧 1 / 功课 3</span>
+              <span class="yr-src">来源：3 篇文章（07-29 ~ 08-14）</span>
+            </div>
+            <div class="cat" style="--cc: var(--clay)"><span class="cat-i">心法</span>先想清楚的事</div>
+            <div class="grid2" id="mind-2023-xinfa"></div>
+            <div class="cat" style="--cc: var(--amber)"><span class="cat-i">技巧</span>落到盘面上的动作</div>
+            <div class="grid2" id="mind-2023-jiqiao"></div>
+            <div class="cat" style="--cc: var(--olive)"><span class="cat-i">功课</span>不下单时也要做的事</div>
+            <div class="grid2" id="mind-2023-gongke"></div>
+          </div>
+
+          <!-- 2022 投资心得 -->
+          <div class="year-block" id="mind-2022" data-year-block="2022">
+            <div class="year-head">
+              <span class="yr">2022</span>
+              <span class="yr-meta">7 条 · 心法 3 / 技巧 3 / 功课 1</span>
+              <span class="yr-src">来源：1 篇文章（11-05）</span>
+            </div>
+            <div class="cat" style="--cc: var(--clay)"><span class="cat-i">心法</span>先想清楚的事</div>
+            <div class="grid2" id="mind-2022-xinfa"></div>
+            <div class="cat" style="--cc: var(--amber)"><span class="cat-i">技巧</span>落到盘面上的动作</div>
+            <div class="grid2" id="mind-2022-jiqiao"></div>
+            <div class="cat" style="--cc: var(--olive)"><span class="cat-i">功课</span>不下单时也要做的事</div>
+            <div class="grid2" id="mind-2022-gongke"></div>
+          </div>
+        </section>
+
+        <!-- ================= 03 育儿理念 ================= -->
+        <section id="kid" style="--c: var(--olive); --c-s: var(--olive-s)">
+          <div class="sec-head">
+            <div class="sec-kicker">03</div>
+            <div>
+              <h2>育儿理念</h2>
+              <p class="desc">核心一句话：真钱、真参与、真盈亏，让孩子在过程里认识风险。</p>
+            </div>
+            <div class="tags"><span class="atag">非投资区</span></div>
+          </div>
+
+          <!-- 六个主题汇总手风琴 -->
+          <div class="kidthemes" id="kid-themes">
+            <div class="kt-head">
+              <h3>主题汇总 · 六个话题</h3>
+              <span class="kt-meta">跨年份归纳 · 共 58 条 · 出处见本节末尾</span>
+            </div>
+            <p class="kt-lead">
+              同一条内容可能同时属于多个话题，故分主题重复收录；每条要点右上角的编号对应本节末尾的「出处索引」，注明日期、文章与原文链接。下方仍保留按年份的原始归档与三娃画像对比。
+            </p>
+            <div id="kid-themes-container"></div>
+          </div>
+
+          <!-- 财商三步 & 三娃画像 & 投资家五要素 -->
+          <div class="subhead">财商三步<span class="hint">老三在课堂上自己讲的版本</span></div>
+          <div class="steps">
+            <div class="step">
+              <div class="n">STEP 1</div>
+              <h3>挣钱</h3>
+              <p>学习奖励、帮忙做家务、贩卖二手玩具、红包，都能挣钱。</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+              <div class="n">STEP 2</div>
+              <h3>存钱</h3>
+              <p>挣到钱要先存下来，攒到一定数量再往下走。</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+              <div class="n">STEP 3</div>
+              <h3>钱生钱</h3>
+              <p>拿钱去投资，参与家庭基金、拿分红，进入赚钱阶段。</p>
+            </div>
+          </div>
+
+          <div class="subhead">三个孩子，三种性格</div>
+          <div class="kids">
+            <div class="kid" style="--c: #7f8d47">
+              <div class="who">
+                <h3>老大</h3>
+                <span class="persona" style="--c: #7f8d47">稳重 · 成长最好</span>
+              </div>
+              <p>小时候不愿意参与，看到弟弟妹妹拿到分红后才加入；尝到甜头后兴趣变浓，不断深入研究；兴趣广泛（积木→编程/英语/滑板→经济学）。</p>
+              <div class="q">「做事也很稳重；已开始有风险体系的雏形框架。」</div>
+            </div>
+            <div class="kid" style="--c: #c25b7c">
+              <div class="who">
+                <h3>老二</h3>
+                <span class="persona" style="--c: #c25b7c">佛系 · 心里门清</span>
+              </div>
+              <p>对投资有兴趣但不算热爱，几个月都不看一次持仓；有分红就拿，「不是自己的不要」；早识字爱阅读，逻辑清晰、做事有序。</p>
+              <div class="q">「跟她妈妈很像，性格好，也不争不抢。」</div>
+            </div>
+            <div class="kid" style="--c: #d9822b">
+              <div class="who">
+                <h3>老三</h3>
+                <span class="persona" style="--c: #d9822b">最积极 · 理想投资家</span>
+              </div>
+              <p>第一时间认购、要求签认购书；从小宝宝时按手印参与；课堂上班里只有他说想做「投资家」。活泼好动，用木工、围棋练小事耐心。</p>
+              <div class="q">「Letting others know by my words and actions how they have benefited my life.」</div>
+            </div>
+          </div>
+
+          <div class="subhead">「投资家」五要素<span class="hint">老三问大哥，大哥答完，他补的答案</span></div>
+          <div class="five">
+            <div><div class="t">业绩出色</div><div class="s">结果要拿得出手</div></div>
+            <div><div class="t">享受过程</div><div class="s">不只是盯结果</div></div>
+            <div><div class="t">长寿</div><div class="s">时间够长才有复利</div></div>
+            <div class="key"><div class="t">投资哲学</div><div class="s">后两条才能穿越牛熊</div></div>
+            <div class="key"><div class="t">投资体系</div><div class="s">常青树的底层</div></div>
+          </div>
+          <div class="callout">
+            <b>老大给的版本：</b>「投资家除了有出色的投资业绩，还要能长期屹立不倒。」他评价：意思没错，虽然粗浅了点。五者缺一不可，后两个才是穿越牛熊的关键。
+          </div>
+
+          <!-- 按年份归档育儿理念 -->
+          <div class="year-block" id="kid-2026">
+            <div class="year-head">
+              <span class="yr">2026 育儿档案</span>
+              <span class="yr-meta">精选 16 条（11-26 ~ 12-11）</span>
+              <span class="yr-src">含家庭基金、遗嘱、老三沟通、少年立标</span>
+            </div>
+            <div class="grid2" id="kid-2026-grid"></div>
+          </div>
+
+          <div class="year-block" id="kid-2024">
+            <div class="year-head">
+              <span class="yr">2024 育儿档案</span>
+              <span class="yr-meta">精选 12 条（06-07 ~ 09-04《自驱力~》专题）</span>
+              <span class="yr-src">信托与尊重 + 父母情绪稳定</span>
+            </div>
+            <div class="grid2" id="kid-2024-grid"></div>
+          </div>
+
+          <div class="year-block" id="kid-2023">
+            <div class="year-head">
+              <span class="yr">2023 育儿档案</span>
+              <span class="yr-meta">6 条（07-29《一场游戏》）</span>
+              <span class="yr-src">积木救灾总指挥与好奇心</span>
+            </div>
+            <div class="grid2" id="kid-2023-grid"></div>
+          </div>
+
+          <!-- 出处索引 -->
+          <div class="kt-src" id="kt-src">
+            <h4>出处索引 · 12 篇文章</h4>
+            <p>上面每条要点右上角编号对应这里；「注」是对该条的一句话说明，非原文逐字引用。日期以文章发布时间为准。</p>
+            <div class="kt-src-grid" id="kt-src-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================= 04 社会观察 ================= -->
+        <section id="soc" style="--c: var(--rose); --c-s: var(--rose-s)">
+          <div class="sec-head">
+            <div class="sec-kicker">04</div>
+            <div>
+              <h2>社会观察</h2>
+              <p class="desc">他怎么理解这个阶段：从增量分蛋糕，到存量抢蛋糕。</p>
+            </div>
+            <div class="tags"><span class="atag">非投资区</span></div>
+          </div>
+
+          <!-- 宏观周期对照与土地财政数据 -->
+          <div class="duo">
+            <div class="box old">
+              <h4><span class="pill" style="background: #eef0e4; color: #5f6b3f">过去四十年</span>扩张期 / 增长期</h4>
+              <ul>
+                <li>主流叙事：奋斗能改变命运</li>
+                <li>努力工作、抓住机会就能往上走</li>
+                <li>社会逻辑：创造财富</li>
+                <li>企业与个人都在做增量</li>
+              </ul>
+            </div>
+            <div class="box new">
+              <h4><span class="pill clay">当下</span>存量再分配</h4>
+              <ul>
+                <li>内卷拼命却没回报，「关系才重要」</li>
+                <li>奋斗半生被现实推回起点</li>
+                <li>社会逻辑：守住资源，转向防御型</li>
+                <li>财富再分配上桌：遗产税、考公</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout" style="margin-top: 12px">
+            <b>三者叠加的结果：</b>政策以「防风险」为核心，避免失误比鼓励创新重要；企业以降成本为目标，活着比发展重要；个人以求稳为底线，安全感比理想重要。于是形成一种静态的「安全社会」——年轻人就业难，中年人创业窗口关闭、职场晋升冻结、易失业、收入支出倒挂。
+          </div>
+
+          <div class="subhead">土地财政这组数字</div>
+          <div class="data-row">
+            <div class="dbox">
+              <div class="k">2021 年土地出让金峰值</div>
+              <div class="v">8.7 万亿</div>
+              <div class="s">原文：2021 年巅峰</div>
+            </div>
+            <div class="dbox">
+              <div class="k">2026 年 1–10 月合计</div>
+              <div class="v">1.85 万亿</div>
+              <div class="s">原文：今年 1-10 月</div>
+            </div>
+            <div class="dbox">
+              <div class="k">他的推论</div>
+              <div class="v" style="font-size: 13px; line-height: 1.5; margin-top: 6px">缺口从哪补？</div>
+              <div class="s">所以必需品价格、税收、非税收入的变化就能理解</div>
+            </div>
+          </div>
+          <div class="warn">
+            <b>他的态度，不是抱怨而是配置：</b>土地出让金关系到土地财政，「要从哪里补，很明显」。所以水电、菜米油盐的价格变动、税收趋紧、罚款等非税收入大增，也就能理解了。
+          </div>
+
+          <div class="year-block" id="soc-2026">
+            <div class="year-head"><span class="yr">2026 社会观察</span><span class="yr-meta">精选 17 条</span></div>
+            <div class="grid2" id="soc-2026-grid"></div>
+          </div>
+          <div class="year-block" id="soc-2025">
+            <div class="year-head"><span class="yr">2025 社会观察</span><span class="yr-meta">4 条（保司乱象与经纪人选择）</span></div>
+            <div class="grid2" id="soc-2025-grid"></div>
+          </div>
+          <div class="year-block" id="soc-2024">
+            <div class="year-head"><span class="yr">2024 社会观察</span><span class="yr-meta">8 条（高考、日本30年与宏大叙事）</span></div>
+            <div class="grid2" id="soc-2024-grid"></div>
+          </div>
+          <div class="year-block" id="soc-2023">
+            <div class="year-head"><span class="yr">2023 社会观察</span><span class="yr-meta">8 条（房企高周转与早期积累）</span></div>
+            <div class="grid2" id="soc-2023-grid"></div>
+          </div>
+          <div class="year-block" id="soc-2022">
+            <div class="year-head"><span class="yr">2022 社会观察</span><span class="yr-meta">4 条</span></div>
+            <div class="grid2" id="soc-2022-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================= 05 金句 ================= -->
+        <section id="quote" style="--c: #b07a2a; --c-s: #fbf1e0">
+          <div class="sec-head">
+            <div class="sec-kicker">05</div>
+            <div>
+              <h2>金句墙</h2>
+              <p class="desc">原话摘录，句子后面标的是出处日期，支持按年份过滤。</p>
+            </div>
+            <div class="tags"><span class="atag" style="--c: #b07a2a; --c-s: #fbf1e0">按年归档</span></div>
+          </div>
+
+          <div class="year-tabs" data-target="quote">
+            <button class="ytab active" data-year="all">全部金句</button>
+            <button class="ytab" data-year="2026">2026 年</button>
+            <button class="ytab" data-year="2025">2025 年</button>
+            <button class="ytab" data-year="2024">2024 年</button>
+            <button class="ytab" data-year="2023">2023 年</button>
+            <button class="ytab" data-year="2022">2022 年</button>
+          </div>
+
+          <div class="year-block" id="quote-2026" data-year-block="2026">
+            <div class="year-head"><span class="yr">2026</span><span class="yr-meta">核心金句摘录</span></div>
+            <div class="quotes" id="quote-2026-grid"></div>
+          </div>
+          <div class="year-block" id="quote-2025" data-year-block="2025">
+            <div class="year-head"><span class="yr">2025</span><span class="yr-meta">6 条</span></div>
+            <div class="quotes" id="quote-2025-grid"></div>
+          </div>
+          <div class="year-block" id="quote-2024" data-year-block="2024">
+            <div class="year-head"><span class="yr">2024</span><span class="yr-meta">14 条</span></div>
+            <div class="quotes" id="quote-2024-grid"></div>
+          </div>
+          <div class="year-block" id="quote-2023" data-year-block="2023">
+            <div class="year-head"><span class="yr">2023</span><span class="yr-meta">8 条</span></div>
+            <div class="quotes" id="quote-2023-grid"></div>
+          </div>
+          <div class="year-block" id="quote-2022" data-year-block="2022">
+            <div class="year-head"><span class="yr">2022</span><span class="yr-meta">5 条</span></div>
+            <div class="quotes" id="quote-2022-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================= 06 原文库 ================= -->
+        <section id="src" style="--c: #8a7a58; --c-s: #f6efdd">
+          <div class="sec-head">
+            <div class="sec-kicker">06</div>
+            <div>
+              <h2>原文库</h2>
+              <p class="desc">按发布年份归档（2022 ~ 2026 共 25 篇）：点年份展开文章清单，点标题展开全文归档及作者回复摘录。</p>
+              <div class="callout" style="margin-top: 10px">
+                <b>年份与署名说明：</b>2022–2023 年文章来自同一公众号，当时署名「金不换」；2024 年起署名「天玑」（含港险配置、日本泡沫史等历史文章）。均按原文归档，口径与 2026 年不合并；原文含表情图片的地方仅保留文字。
+              </div>
+            </div>
+            <div class="tags"><span class="atag" style="--c: #8a7a58; --c-s: #f6efdd">25 篇全归档</span></div>
+          </div>
+
+          <div id="src-container" style="margin-top: 16px"></div>
+        </section>
+
+        <!-- 页脚与免责声明 -->
+        <footer>
+          <div><b>数据来源</b>（均为博主自述，未经审计，共 25 篇）：</div>
+          <div><b>2026 年 · 14 篇（署名「天玑」）</b></div>
+          <div>· 《等下一个春天~》2026-09-17 10:23（美国）｜《真刺激~》2026-11-24 08:48（中国香港）</div>
+          <div>· 《又跌得鬼哭狼嚎了？》2026-11-26 07:47（新加坡）｜《再出发~》2026-11-30 08:16（美国）</div>
+          <div>· 《那些过往的人~》2026-12-01 10:15（美国）｜《突如其来的消息~》2026-12-02 08:05（美国）</div>
+          <div>· 《立了份遗嘱~》2026-12-03 19:21（美国）｜《一生的三道坎~》2026-12-04 11:04（美国）</div>
+          <div>· 《又是亏钱的一天~》2026-12-06 08:04（浙江）｜《乡音难改~》2026-12-07 08:48（浙江）</div>
+          <div>· 《鬼故事又来了~》2026-12-08 09:17（上海）｜《一念即是命运~》2026-12-09 14:02（美国）</div>
+          <div>· 《简短说个事~》2026-12-10 20:02（美国）｜《药不能停~》2026-12-11 08:32（美国）</div>
+          <div><b>2025 年 · 1 篇</b>：《拨开云雾~》2025-09-09 19:05</div>
+          <div><b>2024 年 · 6 篇（署名「天玑」）</b>：《习惯性跑题》06-07｜《旧事重提》06-24｜《更可怕的泡沫~》09-01｜《自驱力~》09-04｜《转眼二十年~》11-13｜《尽所能，敬所不能~》11-25</div>
+          <div><b>2023 年 · 3 篇 ｜ 2022 年 · 1 篇（署名「金不换」）</b>：《一场游戏》2023-07-29｜《搞钱~》2023-08-11｜《碧桂园还有救吗？》2023-08-14｜《想不出标题》2022-11-05</div>
+          <div style="margin-top: 7px">「未披露」表示原文没有给出数字，不代表为零；百分比口径已逐条标注。评论区仅收录作者本人的回复。</div>
+          <div class="disclaimer">
+            <b>免责声明：</b>本页为个人阅读笔记，内容基于博主公开发文整理，仅供参考，不构成投资建议，也不代表本人观点。市场有风险，投资需谨慎。任何投资决策应结合个人资金体量、风险承受能力和预期目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <button class="top-btn" id="topBtn" title="回到顶部">↑</button>
+
+  <script>
+    // ==================== 结构化数据源（含核心标记 isCore 与跨年主题 topic） ====================
+    const MIND_DATA = {
+      "2026": {
+        xinfa: [
+          { n: 1, isCore: true, topic: "周期与宏观", title: "应对 > 预测", when: "09-17", desc: "预测靠确定性因素，不确定因素权重一高就失真。核心是用<b>动态眼光</b>看演变，拒绝刻舟求剑。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「做投资，最重要的是应对，而不是预测。其中的核心精髓，就是用动态发展的眼光去看事物的演变，拒绝刻舟求剑。」", "「预测更多是根据确定性因素，推导出未来发展的轨迹和曲线，不确定因素是干扰项，当干扰项权重占比过高导致影响未来发展轨迹和曲线时，预测就会出现巨大的偏差。」"] },
+          { n: 2, isCore: true, topic: "资产配置与出海", title: "从「挣钱」到「赚钱」", when: "09-17", desc: "挣钱是体力/脑力换报酬，赚钱是钱和自动生钱的生产资料。尽量掌握能穿越周期的资产。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「掌握生产资料，是挣钱向赚钱转变的开始。挣钱是付出体力/脑力劳动获得的报酬，赚钱是钱/生产资料自动生钱的结果。」", "「尽量去掌握一些放之四海而皆准的资产/生产资料，能穿越周期，这很重要。」"] },
+          { n: 3, isCore: true, topic: "仓位与风控", title: "不返贫，是首要前提", when: "11-24", desc: "人到中年不能再返贫、不能再阶层滑落。边进攻，边体系化防守，把资产安全垫不断增厚。", src: "《真刺激~》", url: "https://mp.weixin.qq.com/s/1mkKlPVVqlBFYkGFpg6uaQ", quotes: ["「在资本市场中也是边进攻，边体系化/系统化去防守。也配置了很多防守型的资产，把资产的安全垫不断增厚增高。人到中年，不能再返贫，不能再阶层滑落，这是我做投资的首要前提。」"] },
+          { n: 4, isCore: false, topic: "仓位与风控", title: "不贪多，凡事讲个度", when: "11-26", desc: "黄金买的是避险属性不是差价；和科技股一样高位适当减仓，在自己能承受的风险范围内持仓。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「买黄金更多是避险属性的需求，不是为了赚差价，很多人没搞清楚第一性原理。不要整成重仓，不然会很难受。和科技股一样，不贪多，高位适当减仓，凡事得讲究一个度。」"] },
+          { n: 5, isCore: false, topic: "反人性与心态", title: "别以为自己能一直赚", when: "11-24", desc: "20 多岁年入 300 多万美元、进投行顺风顺水，二次创业负债数千万。稳扎稳打是后来才学会的。", src: "《真刺激~》", url: "https://mp.weixin.qq.com/s/1mkKlPVVqlBFYkGFpg6uaQ", quotes: ["「在最能赚到钱的时候，千万不要以为自己能一直赚那么多钱，或许就是短暂的几年。」", "「我20多岁时，最高的年收入300多万美元，连续好几年。那时特别自信，也膨胀……二次创业被坑了一把大的，负债数千万。」"] },
+          { n: 6, isCore: false, topic: "反人性与心态", title: "8 成正确率就很难得", when: "11-26", desc: "他也会看错：预判今年美联储不加息、从印度股市撤出后印度大盘涨 12%。不神化任何人。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「在投资市场中，能做到8成正确率的，就已经非常难得，没有十全十美的人和事，不要神化任何人。」"] },
+          { n: 7, isCore: true, topic: "选股与估值", title: "投资的本质是理解生意", when: "12-02", desc: "不是看图、不是猜点位。2015 年才想明白这句话，同年买入伯克希尔，持有至今。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「再后来，我多次创业成功后，在2015年左右终于明白，投资的本质就是理解生意。同年，买入伯克希尔，并一直持有至今。」"] },
+          { n: 8, isCore: true, topic: "反人性与心态", title: "熊市是甜蜜的加仓点", when: "12-02", desc: "熊市不是灾难，是财富的放大器。<b>机会是跌出来的，风险是涨出来的。</b>", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「熊市是甜蜜的加仓点，是财富的放大器；机会是跌出来的，风险是涨出来的；投资三要素:耐心、资金和勇气。」"] },
+          { n: 9, isCore: false, topic: "仓位与风控", title: "安全第一，保住本金", when: "12-02", desc: "投资的前提是<b>不亏钱</b>。宁肯错过，不要踩坑。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「风险控制方面，始终保持“安全第一，保住本金”，投资的前提是不亏钱，宁肯错过，不要踩坑。」"] },
+          { n: 10, isCore: true, topic: "仓位与风控", title: "仓位管理是一切的核心", when: "12-02", desc: "难就三点：控制乱操作的手、不要太贪心、资金调配与仓位管理。第三点是核心和精髓。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「一点也不难，难的就三点:一是控制自己想胡乱操作的手；二是不要太贪心，总想赚更多；三是资金调配和仓位管理。其中，仓位管理是一切的核心和精髓。」"] },
+          { n: 11, isCore: true, topic: "仓位与风控", title: "满仓上杠杆不是投资，是「拼命」", when: "12-02", desc: "低风险的防御型资产是铠甲。全是进取型、一上来就满仓上杠杆，那不叫投资。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「整体来说，投资需要不断构筑低风险的防御型产品，这是铠甲。全部都是进取型的产品，尤其一上来就满仓、上杠杆，这不是投资，这是“拼命”。」"] },
+          { n: 12, isCore: false, topic: "选股与估值", title: "踩过贝壳之后，不再碰中概股", when: "12-02", desc: "十年唯一踩的坑：贝壳找房越买越多、超出预期仓位，只能不断做 T，最后割肉认亏。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「最近十年内唯一踩坑的是贝壳找房，越买越多，超出预期仓位，只能不断做T，最后割肉……后来就不再碰中概股。」"] },
+          { n: 13, isCore: false, topic: "反人性与心态", title: "错过了，就记下来", when: "12-03", desc: "网络安全板块大涨，他早说过关注这块，但没买个股和 ETF。不追、不补票，只写一句「错过了」。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「美股网络安全板块大涨。之前说随着AI的发展，我越来越关注网络安全这块，但还没有买对应的个股和ETF，错过了。」"] },
+          { n: 14, isCore: false, topic: "仓位与风控", title: "别把杠杆当投资", when: "12-03", desc: "原来玩加密的这批人转去美股 AI 股，加杠杆、玩期权最猛，也最常被爆仓。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「很多原来玩加密市场的现在都跑去买美股的AI股，加杠杆/玩期权最猛的就是这帮人，动不动被爆仓的也是这帮人，真是赌性坚强。」"] },
+          { n: 15, isCore: false, topic: "选股与估值", title: "看不懂就不碰，错过是常态", when: "12-04", desc: "网络安全龙头从 180–190 美元涨到 460+，他照样不追。<b>错过在股市里是常态</b>——看不懂、没把握的就不碰。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「错过在股市里是常态，有很多自己确实看不懂，没把握的就不碰了，因此经常眼睁睁看着自己错过。」"] },
+          { n: 16, isCore: false, topic: "反人性与心态", title: "理性 > 感性", when: "12-04", desc: "投资做得好的一般都理性，分析商业模式是常规操作。创一代不容易踩坑，靠的是在大量社会实践里磨出来的理性。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「投资做得好的，一般来说都很理性，分析这类属于常规操作。创一代不容易踩坑，主要是在大量的社会实践中不断磨砺，理性＞感性。」"] },
+          { n: 17, isCore: false, topic: "仓位与风控", title: "仓位稳、现金流足，猴市也能扛", when: "12-06", desc: "交易难做主要还是心态问题；只要仓位管理做得好、现金流充裕，整体就还好。下跌前 6.5 成仓、现金 34.5%。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「今年的交易比较难做，很考验人的心态。但只要仓位管理做得好，现金流充裕，整体就还好。」"] },
+          { n: 18, isCore: true, topic: "仓位与风控", title: "收益率曲线不能是狗啃的锯齿", when: "12-07", desc: "稳健、防守曲线好看，进取被回撤砸出深凹。<b>曲线锯齿状说明控回撤做得一般</b>。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「稳健型和防守型的收益率曲线就很好看……如果收益率曲线是狗啃似的锯齿状，那就是控回撤做得很一般。」"] },
+          { n: 19, isCore: false, topic: "反人性与心态", title: "群是情绪的放大器", when: "12-07", desc: "群会把情绪成倍放大：市场差时鬼故事频出、恐慌割肉或盲目跟风。真正有能力的人反而没什么群。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「各种群往往是情绪的放大器……真正投资能力高的人，反而没什么群，都已经知道自己想要什么，投资逻辑能自恰。」"] },
+          { n: 20, isCore: false, topic: "反人性与心态", title: "群是感性的集群，别用它做理性的事", when: "12-08", desc: "他没建任何群；投资是理性的、群是感性的，用感性去做理性的事结果会很糟。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「我没有建任何的群，不需要这玩意，投资是理性的，而群是感性的集群，用感性去做理性的事，结果会很糟。」"] },
+          { n: 21, isCore: true, topic: "资产配置与出海", title: "投资市 ≠ 融资市：后者像赌场", when: "12-08", desc: "投资市和融资市性质很不一样；融资市类似赌场，只要赌得足够久，从概率上一定输。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「投资市和融资市的性质还是很不一样的，后者类似赌场，只要赌得足够久，从概率上看一定输……最好的赌技就是不要赌。」"] },
+          { n: 22, isCore: false, topic: "仓位与风控", title: "小散赚到钱概率极低，千万级现金流者另说", when: "12-08", desc: "小散那几万几十万赚到钱的概率极低；资金体量千万级的人，有较大概率靠雄厚现金流赚到。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「小散那几万几十万的三瓜两枣，赚到钱的概率极低。当然，资金体量达到千万级的人，会有较大概率通过雄厚的现金流赚到。」"] },
+          { n: 23, isCore: true, topic: "仓位与风控", title: "流动性决定财富韧性", when: "12-09", desc: "现金储备创新高，在本轮下跌中起到缓冲；跌下来后持仓体量更大、结构更合理。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「这轮下跌，创新高的现金储备起到了很好的缓冲作用，现在持仓体量更大，结构也更合理。嗯，流动性决定财富韧性。」"] },
+          { n: 24, isCore: true, topic: "周期与宏观", title: "牛长熊短，长期在场优于择时", when: "12-09", desc: "美股牛长熊短，长期在场、边做边看边调整最合理；空仓等跌下来再买，机会成本极高。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「这是美股，美股牛长熊短，长期在场是最佳选择，边做边看边调整是最合理的……很多时候，是置身其中，还是站在岸边，一念即是命运。」"] },
+          { n: 25, isCore: true, topic: "选股与估值", title: "估值回落不是买入理由，先看盈利预期", when: "12-10", desc: "纳指100 静态 PE 26.22 倍、远期 PE 21.15 倍。会不会继续跌，<b>关键前提是企业盈利预期不能断崖式下修</b>。", src: "《简短说个事~》", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg", quotes: ["「我个人是觉得，纳指100会不会继续跌，最关键的前提是企业盈利预期不能断崖式下修。不然估值还会二次挤压。」"] },
+          { n: 26, isCore: true, topic: "周期与宏观", title: "高通胀如高血压：加息是「降压药，药不能停」", when: "12-11", desc: "核心 CPI 2.9%、10 年美债一度 4.99%——美债收益率是<b>隐性天花板</b>。通胀由供应端引发，能否降下来主要看能源价格。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「高通胀如同高血压，今年美伊冲突直接推高了能源价格……在通胀持续在高位时，美联储的加息是不会停下的，加息被视为那个降压药，药不能停。」"] },
+          { n: 27, isCore: false, topic: "周期与宏观", title: "大钱靠风口期：大饼已过最佳成长期", when: "12-11", desc: "任何行业要赚大钱，进入早、吃到最佳成长期很重要。代币化股票是落地应用，但担保资产合法性与分红传导尚未解决。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「现在的大饼，未来很难再有暴富的机会了，创富的最佳风口期过了……傻子的共识也是共识。」"] }
+        ],
+        jiqiao: [
+          { n: 1, isCore: true, topic: "仓位与风控", title: "会买的不如会卖的", when: "11-26", desc: "多数持仓<b>高位减 20–30%</b>、个别 40%，跌回预期再补。卖飞不可惜，整体胜率才是关键。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「说到底，会买的不如会卖的。我大多数持仓都会在高位上适当减仓，综合20-30%左右，个别40%，再在下跌到预期时补回仓位。」"] },
+          { n: 2, isCore: false, topic: "仓位与风控", title: "提前一年筑防守", when: "11-30", desc: "今年目标不是赚钱，是控风险、不亏钱。近一年主要在增厚安全垫，提前一年把防守型资产建好。", src: "《再出发~》", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw", quotes: ["「多看，少动，最近一年主要也是增厚资产的安全垫为主，提前一年构筑好了防守型资产。」"] },
+          { n: 3, isCore: false, topic: "仓位与风控", title: "梯次配置，越跌越买", when: "11-30 / 12-01", desc: "TQQQ 每次大暴跌到临界点买入，梯次加到 1.5% 就停；大饼早期只建 10%，剩下 90% 分好钱慢慢等。", src: "两篇对照", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", quotes: ["「至于TQQQ，每次大暴跌到临界点，我会适量买入一些，之后逐步梯次配置，越跌越买，买到1.5%的仓位就不再新增，等高点再清仓。」"] },
+          { n: 4, isCore: true, topic: "选股与估值", title: "龙头暴跌买、新高减，做负成本", when: "12-02", desc: "选大行业龙头 → 暴跌到一定程度逐步买 → 修复创新高后逢高分批减 → 把成本做到零甚至负。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「首先是选好大行业的龙头股，等暴跌到一定程度再逐步买入，之后修复跌幅创新高了，再逐步逢高分批减仓，做低成本/负成本。」"] },
+          { n: 5, isCore: true, topic: "资产配置与出海", title: "跷跷板轮动，宽基做轴", when: "12-02", desc: "科技猛涨就把钱搬去防守型资产；等避险资金把防守型资产推高，再减它们去抄底科技。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「这时就减仓防守型资产，去抄底买科技巨头。就像跷跷板的两端，起起落落，中间放宽基指数ETF等稳健型资产做轴就行。」"] },
+          { n: 6, isCore: false, topic: "选股与估值", title: "基本面恶化就清仓，不死守", when: "12-02", desc: "诺和诺德跌成那样也只是少赚：负成本 + 暴跌分批买，反弹到一定程度清仓。留礼来。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「高位做成负成本持仓后，又在暴跌中分批买入，反弹到一定程度就清仓，因为基本面恶化了。选择清仓诺和诺德，留下礼来。」"] },
+          { n: 7, isCore: false, topic: "反人性与心态", title: "没机会点，就什么都不做", when: "12-03", desc: "三大账户当日普跌，他选择「耐心等待」：加减仓都要等机会点出现，不为了操作而操作。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「目前没什么操作，处于耐心等待的过程中，加仓或减仓都需要等机会点来临。」"] },
+          { n: 8, isCore: true, topic: "资产配置与出海", title: "哑铃策略：两边配底仓，其余轮动", when: "12-04", desc: "两端都配、各留底仓，剩余部分做轮动，目的是<b>不至于东奔西跑、两边挨打</b>。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「最佳策略是哑铃策略，两边配置，保留底仓，其余的轮动配置，不至于东奔西跑两边挨打。」"] },
+          { n: 9, isCore: true, topic: "选股与估值", title: "最实用的是直接配宽基指数", when: "12-04", desc: "宽基自身有<b>新陈代谢</b>：优秀个股纳入、不合格的淘汰。他重点只说标普 500 和纳指 100。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「最实用的策略，是直接配置宽基指数。宽基指数自身有新陈代谢的功能，会把优秀的个股吸纳进来，不符合要求的淘汰出去。」"] },
+          { n: 10, isCore: false, topic: "仓位与风控", title: "轮动只能踩个大概", when: "12-04", desc: "会做资产配置轮动收益会好很多，但时机和市场顶点/低点常有出入，<b>没法精准踩点</b>。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「时机的选择往往和市场的顶点/低点有出入，没法精准踩点，只能做到大概。」"] },
+          { n: 11, isCore: false, topic: "反人性与心态", title: "挂好点位，就不看盘", when: "12-06", desc: "把买卖点提前设置好、放着不再去看——进取账户还有 <b>48 个</b>点位未触发，大多数买入、少数卖出。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「我是设置好放着不再去看，现在进取型账户设置好的点位一共还有48个未触发，大多数是买入，少数是卖出。」"] },
+          { n: 12, isCore: false, topic: "仓位与风控", title: "等筑底信号，再补最后一笔", when: "12-06", desc: "港股唯一持仓个股浮亏 7.5%，先观察；两处都写明「等筑底信号明显了再加」——不猜底，等信号。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「港股唯一持仓的个股这轮下跌中加仓，目前浮亏7.5%，等筑底信号明显了，我再加仓些，目前先观察。」"] },
+          { n: 13, isCore: false, topic: "仓位与风控", title: "高位减仓 + 低位加仓，放大收益率", when: "12-07", desc: "数字案例：200 万持仓遇 30% 回撤，减仓 40% 者只蒸发 36 万、未减仓者蒸发 60 万；套现加仓跌超 30% 优质股后均值高于 200。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「同样是100万涨到200万的持仓，一个减仓40%，一个没有减仓，遇到30%的回撤，二者的曲线会完全不一样。」"] },
+          { n: 14, isCore: false, topic: "仓位与风控", title: "高点减仓：特斯拉 <1%、博通 AMD 纯负成本", when: "12-08", desc: "特斯拉 460–490 高点减绝大部分、占比不到 1%；博通 AMD 高位减仓、纯负成本，AMD 几乎踩最高点。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「特斯拉的持仓占比很低，还不到1%，最近一年陆续在460-490的高点上减仓了绝大部分……博通、AMD高位都做了减仓，纯负成本持仓。」"] },
+          { n: 15, isCore: false, topic: "仓位与风控", title: "防守节点未触发 → 临时改分拆式应对", when: "12-08", desc: "英伟达暴跌 5.7%+、盘中一度 8.8%，最后一个防守节点没触发，临时改成分拆式应对，效果满意。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「英伟达暴跌5.7%+，盘中一度暴跌8.8%，我之前还有最后一个防守节点没触发，昨天临时做了调整，分拆式去应对，效果还满意。」"] },
+          { n: 16, isCore: false, topic: "资产配置与出海", title: "大饼完整操作史：低买高卖＋资金挪到确定性更强处", when: "12-08", desc: "23 年初做多→7.3 万清仓→抄底台积电英伟达→11.3–11.8 万暂停量化转 RWAUSD 吃息→最近才动；避开这一轮下跌。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「23年初做多，直到两年前7.3万美元时清仓，赚了第一波盈利；盈利的资金去抄底台积电和英伟达等科技股，赚了第二波盈利。」"] },
+          { n: 17, isCore: true, topic: "资产配置与出海", title: "看钱的流向做区域配置", when: "12-09", desc: "投资重点放在美股、香港/新加坡——看全球资金与人才往哪跑。香港投资生态完善程度全球仅次于纽约和伦敦。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「只要会看钱的流向，赚钱就没那么难，毕竟财富流向哪里，机会就在哪里。近5年，全球的资金主要涌入老美、香港/新加坡。」"] },
+          { n: 18, isCore: false, topic: "资产配置与出海", title: "大饼只留 3% 纯现货卫星仓", when: "12-11", desc: "风口期已过，因此只适当配置 <b>3%</b>、<b>纯现货</b>，作为投资版图的卫星；明确不上杠杆。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「大饼显然已经过了那个阶段，因此我只适当配置投资资产的3%，纯现货，作为投资版图的卫星。」"] }
+        ],
+        gongke: [
+          { n: 1, isCore: true, topic: "周期与宏观", title: "周期 + 人性，才是钱的终局", when: "09-17", desc: "想挣脱返贫，除了研究周期，就是研究人性；判断拐点本质是对周期的理解。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「任何人赚到钱，想挣脱返贫的终局，除了研究周期，就是研究人性。」"] },
+          { n: 2, isCore: true, topic: "资产配置与出海", title: "信息溯源，别用在岸信息买离岸资产", when: "09-17", desc: "新闻业和宣传有本质区别；不要看他嘴上怎么说，要看他实质上怎么做。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「不要用在岸的信息去买离岸的资产，学会信息溯源。新闻业和宣传是有本质区别的。」"] },
+          { n: 3, isCore: false, topic: "仓位与风控", title: "体系化 + AI 修正", when: "11-30", desc: "把十几年投资数据投喂给 AI 不断纠错，新的修正系数让整体准确度提升 <b>17%</b>，也补齐了周期轮动的最后一环。", src: "《再出发~》", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw", quotes: ["「最近半年，我把过去十几年的投资数据和记录都投喂给AI……根据这个新系数，整体准确度会提升17%……另外周期轮动的短板也补齐了最后一环。」"] },
+          { n: 4, isCore: false, topic: "选股与估值", title: "从《巴菲特致股东信》里搭体系", when: "12-02", desc: "2011 年第一次读完。「买股票就是买公司」是他反复验证的起点，不是结论。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「11年，我才开始第一次看完巴菲特的内容……“买股票就是买公司”这些理念启发我思考。」"] },
+          { n: 5, isCore: false, topic: "仓位与风控", title: "体系要用十年打磨，还在改", when: "12-02", desc: "2022 年那轮大跌才彻底闭环，这两年才最终完善——<b>现在又做了新的调整和修正</b>。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「投资体系彻底成型/闭环，是在2022年那轮大跌中；最终完善是这两年，目前又做了新的调整和修正。」"] },
+          { n: 6, isCore: false, topic: "资产配置与出海", title: "先把开户与税务规则查清楚", when: "12-03", desc: "CRS 与 FATCA 的路径差别、滞纳金、盈利税、银行风控关户——他把自己实践过的渠道差异逐条列出。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「盈透等头部美资券商不走CRS，走FATCA……资金怎么出入合规，海外的银行风控要求细则等，都是需要注意的点。」"] },
+          { n: 7, isCore: false, topic: "选股与估值", title: "层层拆商业模式，找护城河", when: "12-04", desc: "拿「捞」当案例拆：外表来钱快，实际是重资产、高成本、无前景、时间窗短的四层结构。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「投资中分析商业模式就是这样层层拆解，能在拆解中发现护城河究竟是什么。」"] },
+          { n: 8, isCore: false, topic: "反人性与心态", title: "复盘历次暴跌，攒的是心态", when: "12-06", desc: "把 2022 跌一整年、08–11 靠关闭账户扛过去、18Q4 与 2020 四次熔断翻出来对照当下。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「经过2022年的锻炼，整个心态好太多了。08-11年那会，我还是菜鸟，最后是靠关闭账户不看，扛过去的。」"] },
+          { n: 9, isCore: false, topic: "反人性与心态", title: "149.3 万份样本的加群调研", when: "12-07", desc: "24 年初做过投资者集群效果调研：<b>加群者操作不当概率高达 9 成，下跌行情回撤高 11 个百分点</b>。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「在149.3万份样本中，有群和没有群的差异非常明显，加群的操作不当的概率高达9成，遇到下跌行情收益率曲线回撤也高了11个百分点。」"] },
+          { n: 10, isCore: false, topic: "周期与宏观", title: "汇率出手线：7.35 → 6.6 左右，已出手 3 次", when: "12-08", desc: "过去几年由「无形的大手」主导；预计较长一段时间在 6.7–7.2 波动。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「汇率方面，之前的线是7.35必出手，现在是6.6左右（已出手3次），预计后续较长一段时间内都会在6.7-7.2之间波动。」"] },
+          { n: 11, isCore: false, topic: "资产配置与出海", title: "彻底离开大A、远离大中概", when: "12-08", desc: "国内部分资金闲置、暂未考虑大A，等足够低投头部量化；远离中概出于风控。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「A股涨了我赚不到，跌了我也没被割过。这不也挺好的？」"] },
+          { n: 12, isCore: false, topic: "资产配置与出海", title: "CRS 与资金出海：合规即可，本金不征税", when: "12-09", desc: "资金出海首要因素是风险分散与保值、其次才是收益；CRS 交换信息仅限涉税核查，不针对本金。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「没必要，合规就行。资金出海的首要因素是风险分散和保值，其次才是收益。征税只针对收益部分，不针对本金。」"] },
+          { n: 13, isCore: false, topic: "选股与估值", title: "纳指100估值温度计", when: "12-10", desc: "静态 PE 26.22 倍 / 36 年 45% 分位，远期 PE 21.15 倍 / 24 年中位数；近半年高点约 42 倍。", src: "《简短说个事~》", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg", quotes: ["「目前纳指100的静态PE 26.22倍，处于过去36年45%分位，远期PE 21.15倍，正好卡在有数据以来24年的中位数附近。」"] },
+          { n: 14, isCore: false, topic: "反人性与心态", title: "写下来，倒逼自己输入", when: "12-10", desc: "写公众号最初是流水账式记录：满足表达欲，也用输出倒逼输入。写就会逼着总结、思考、温故知新。", src: "《简短说个事~》", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg", quotes: ["「一来能满足自己的表达欲，二来借着输出倒逼自己输入。」"] },
+          { n: 15, isCore: false, topic: "周期与宏观", title: "把美债收益率当估值天花板跟踪", when: "12-11", desc: "10 年美债收益率一度 4.99%，重申「美债收益率是隐性天花板，过高则会压制股票估值」。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「10年期美债的收益率被推高，一度达到4.99%，之前写过，美债收益率是隐性天花板，过高则会压制股票估值。」"] }
+        ]
+      },
+      "2025": {
+        xinfa: [
+          { n: 1, isCore: false, topic: "资产配置与出海", title: "适合自己的才是最好的", when: "09-09", desc: "内地保险和香港保险没有绝对好坏，各有优缺点；能否稳定赚到更高收益，决定要不要配港险。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「首先要说一点，内地保险和香港保险，没有绝对的好与坏，各有各的优缺点，适合自己的才是最好的。」"] },
+          { n: 2, isCore: true, topic: "仓位与风控", title: "投资是马拉松，风控第一位", when: "09-09", desc: "激进型保司个别年份收益不错，但最终收益率往往不如稳健型。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「激进型的保司，可能个别年份收益不错，但最终收益率往往不如稳健型的保司，因为投资是一项长期的事，是一场马拉松。」"] },
+          { n: 3, isCore: false, topic: "资产配置与出海", title: "专业能力强就不必配港险", when: "09-09", desc: "能稳定赚更高收益者大可不必配；管不住手、没耐心者可选优质港险长期吃复利。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「如果你在资本市场很专业、能力很强，能稳定赚到更高的收益，那大可不必配置港险；如果你不专业、管不住手爱乱操作、没耐心，那可以考虑选个优质的港险产品，长期吃复利。」"] }
+        ],
+        jiqiao: [
+          { n: 1, isCore: false, topic: "资产配置与出海", title: "选港险的「三看」标准", when: "09-09", desc: "看保司风格、资金池投向、历史分红实现率——原文未提具体产品名。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「保司风格稳健、专注做投资而非宣广、资金池投向清楚且有自己优势地位、历史分红实现率高的产品或保司所推出的产品，一般会是优质产品。」"] },
+          { n: 2, isCore: false, topic: "资产配置与出海", title: "两类储蓄险搭配：攻守兼备", when: "09-09", desc: "20/80 稳健型（下限高、实现率 95–100%+）＋ 40/60 外资型（下限低上限高、90–100%+）。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「这两款产品，是很好的互补型，前者是防御＞进攻，后者是进攻＞防御，把这两款搭配在一起，就攻守兼备。」"] },
+          { n: 3, isCore: false, topic: "资产配置与出海", title: "保单融资套利的门槛与收益", when: "09-09", desc: "验资 1–2 倍、银行最高贷 9 成、8–10 年退出、复利 6–8%/单利 7–12%、最低保费约 1000 万港元。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「最低保费规模约1000万港元，需要自己准备100多万港元的本金+几十万的利息，因此海外流动资产低于200-300万港元的就别折腾了。」"] }
+        ],
+        gongke: [
+          { n: 1, isCore: false, topic: "仓位与风控", title: "穿透十几家保司的资金池", when: "09-09", desc: "资金池投向超过 10% 不明会影响收益，低于 8% 一般问题不大。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「过去十年，我研究和穿透了十几家保司的资金池……如果有超过10%的投向不明，就会影响到最终的收益率。低于8%的，一般问题不大。」"] },
+          { n: 2, isCore: false, topic: "资产配置与出海", title: "重疾险：只给小孩配", when: "09-09", desc: "成人既往病史多，如实申报难投保、不如实申报难理赔；整体不如买寿险。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「香港的重疾险，适合给小孩配置，成年人会略麻烦……整体下来不如买寿险。」"] }
+        ]
+      },
+      "2024": {
+        xinfa: [
+          { n: 1, isCore: true, topic: "反人性与心态", title: "知行合一，财富是认知的产物", when: "06-07", desc: "认知指导投资和生活；「习惯性跑题」是预期与结果偏差的根因。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「知行合一，财富只是认知的产物。认知指导投资和生活。」"] },
+          { n: 2, isCore: false, topic: "资产配置与出海", title: "商业环境也是认知的一部分", when: "06-07", desc: "选择自由、公平、开放、民主、法制的商业环境做投资，本身就是认知。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「选择一个自由、公平、开放、民主、法制的商业环境做投资，本身就是认知的一部分。」"] },
+          { n: 3, isCore: false, topic: "反人性与心态", title: "行动力决定人与人的差距", when: "06-07", desc: "认知之外，行动力是另一决定因素；很多人只停留在想的层面。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「行动力是除了认知以外，另一个决定人与人之间差距的重要因素。」"] },
+          { n: 4, isCore: false, topic: "资产配置与出海", title: "港险是托底，不是靠它生活", when: "06-24", desc: "最差结果是娃不成器导致阶层滑落，但不至于一无所有——有备无患。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「并不是要靠保单生活，给他们配置这两款，更多是做个托底作用，最差的结果是娃不成器，导致阶层滑落，但不会一无所有。」"] },
+          { n: 5, isCore: false, topic: "资产配置与出海", title: "先配齐国内保障，再升级港险", when: "06-24", desc: "从资产配置角度，国内医疗、寿险保障先配齐，然后才考虑港险。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「从资产配置的角度，港险虽好，国内的医疗，寿险保障先要配齐，然后再考虑升级港险。」"] },
+          { n: 6, isCore: true, topic: "资产配置与出海", title: "什么是资产：能产生收益才是资产", when: "11-13", desc: "全款房出租收租金＝资产；贷款房租金覆盖不了月供＝负债，除非未来有潜在升值。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「资产，是能产生收益的产品。你贷款买了套房子，租金不能覆盖月供，那么它就是负债，而不是资产。」"] },
+          { n: 7, isCore: true, topic: "仓位与风控", title: "保值优先，其次才是增值", when: "11-13", desc: "风险可控、在能力承受范围内再做投资，不要有赌徒心态——「富一世」的正确途径。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「投资的首要前提是保值，其次才是增值，在风险可控（在自己能力承受范围内），再去做投资，而不要赌徒心态。」"] },
+          { n: 8, isCore: false, topic: "反人性与心态", title: "认知是多维的，钱是价值的体现", when: "11-13", desc: "看一件事不能只看一面，换位思考、多维度看；钱是价值的表现形式，而价值是认知的反馈。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「看一件事不能只看一面，魔方压根不只一面，它是多维的……钱（货币），是价值的体现（表现形式），而价值是认知的反馈。」"] },
+          { n: 9, isCore: true, topic: "周期与宏观", title: "选对场地、顺应大势", when: "11-13", desc: "2021 年前人民币扩表、房产一飞冲天；转向缩表后美元资产强势。AI 崛起印证科技是第一生产力。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「投资要学会看大势，用大势，顺应大势，不要逆大势。选对投资场地、大势所在，对投资成功有会事半功倍的效果。」"] },
+          { n: 10, isCore: true, topic: "反人性与心态", title: "投资反人性是常态", when: "11-13", desc: "要克服耐心、资金、勇气、贪婪，还要有反人性思维：买在无人问津处，卖在人声鼎沸时。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「买在无人问津处，卖在人声鼎沸时。但知易行难，因为人性的恐惧和贪婪。」"] },
+          { n: 11, isCore: false, topic: "选股与估值", title: "用对人 + 勘透本质", when: "11-13", desc: "精力有限，要用有能力的人（个人或企业）帮你赚钱；少受信息茧房困扰。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「人的精力和专长有限，因此要用有能力的人帮你赚钱。这个「人」，可以是个人，也可以是企业。」"] },
+          { n: 12, isCore: true, topic: "反人性与心态", title: "理性＞赌性，才能「富一世」", when: "11-25", desc: "凡事不能太贪心；止赚比止损更重要，很多人在浮盈面前失控，最终浮盈变浮亏。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「止损重要，止赚更重要。很多人在浮盈面前会失控，想赚更多，不懂适可而止，最终浮盈变浮亏。理性＞赌性的人，大多数是可以「富一世」的。」"] }
+        ],
+        jiqiao: [
+          { n: 1, isCore: false, topic: "资产配置与出海", title: "港险底层：通过保司买全球组合", when: "06-24", desc: "保证部分＝美债＋全球优质基建能源等固收；非保证部分＝美股等权益。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「购买这份保险产品，相当于通过保险公司这个大机构去买了一个投资组合。」"] },
+          { n: 2, isCore: false, topic: "资产配置与出海", title: "复利 6–7% ≈ 单利 10%+", when: "06-24", desc: "分红险被用来抵御通胀和利率变动；港险约 180 年历史。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「香港保险采取复利分红的方式。一般复利为6-7%，相当于单利10%+，低风险、高收益。」"] },
+          { n: 3, isCore: false, topic: "资产配置与出海", title: "传承安排：指定受益人＋可拆分", when: "06-24", desc: "可指定受益人与比例、保单拆分、无限次转换持有人/受保人、多货币转换。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「可以指定受益人和分配比例……保单可以拆分，也可以无限次数转换持有人和受保人。」"] },
+          { n: 4, isCore: false, topic: "资产配置与出海", title: "门槛：1 万美金×5 年以下不折腾", when: "06-24", desc: "资金进出多一步流程；金额大才值得，原文两处强调。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「一般建议等值于1万美金*5年以下的保单就不要折腾了。」"] },
+          { n: 5, isCore: false, topic: "选股与估值", title: "坚持中长线，看动作不看嘴", when: "11-13", desc: "选对产品后中长线为主才能吃到主要涨幅，短线更像投机；看他怎么做，只有动作不会骗人。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「选对产品后，坚持中长线为主的投资，才能吃到收益的主要涨幅。短线只适合做波段套利，更像投机行为。」"] },
+          { n: 6, isCore: false, topic: "仓位与风控", title: "只赚确定性强的钱，确定性强才加杠杆", when: "11-25", desc: "城镇化利好楼市、AI 利好英伟达、降息+川普上台利好大饼＝确定性强；震荡及时去杠杆。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「只在确定性强的波段里加杠杆，放大收益。在震荡及时去杠杆，兼做波段套利。」"] },
+          { n: 7, isCore: true, topic: "选股与估值", title: "选股：要么第一，要么唯一", when: "11-25", desc: "「第一」是规模、市占率高；「唯一」是技术/创新、不易被复制。像买酒果断选飞天。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「我一般是选“要么第一，要么唯一，最好二者兼得”，即市占率第一且兼具不可复制的护城河的龙头股。」"] },
+          { n: 8, isCore: false, topic: "反人性与心态", title: "小幅建仓→确认后迅速进入，市场永远不会错", when: "11-25", desc: "先派斥候（观察）、再先锋（小幅建仓）、大军随后；判断与市场冲突就是自己错了，迅速止损。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「因为市场永远不会错，个人的观点往往错。」"] },
+          { n: 9, isCore: true, topic: "仓位与风控", title: "抄底四要点", when: "11-25", desc: "①价格档差拉开 ②不轻易梭哈、逢跌分批 ③不过早满仓（正常不超 8.5 成）④不在单一方向仓位太重。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「不要轻易梭哈，要逢跌分批买入，不怕踏空，就怕踩坑。」"] },
+          { n: 10, isCore: false, topic: "选股与估值", title: "定投三要点", when: "11-25", desc: "①估值太高少投 ②估值低可多投（看增速、营收+利润、PE）③与价格档差结合。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「将定投和上面说的价格档差相互结合着用，比如跌到了多少，就买点，再跌到多少，再买点。」"] },
+          { n: 11, isCore: true, topic: "仓位与风控", title: "控成本、撑空间：主升浪不出，要出只出 20%", when: "11-25", desc: "走势正确就不急于获利了结；即便出也不一次性卖，拆成多个 5% 的小批，压低成本、把空间撑大。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「即便要出，也不一次性卖出，而是只出20%（拆成多个5%）。这样的好处是可以压低成本，把空间撑大。」"] },
+          { n: 12, isCore: false, topic: "选股与估值", title: "盈利趋势明显结束就离场", when: "11-25", desc: "反复震荡区间若没有确定性利好很难突破，一般这个阶段结束交易；但大势仍在就不急于结束。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「反复震荡的区间，如果后续没有确定性的利好，那很难突破这个区间，一般会在这个阶段选择结束。」"] }
+        ],
+        gongke: [
+          { n: 1, isCore: false, topic: "周期与宏观", title: "拆日本泡沫：广场协议非主因", when: "09-01", desc: "主流经济学归因于官方自乱阵脚、错误货币政策、仓促刺激后刺破泡沫。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「日本衰退的主要原因，是日本官方在美日贸易战中自乱阵脚，采取错误的货币政策，仓促的刺激经济，而后又刺破泡沫。」"] },
+          { n: 2, isCore: false, topic: "周期与宏观", title: "泡沫破裂的时间线", when: "09-01", desc: "1990–91 日经跌 35%；15 个月加息 5 次至 6%；货币增速 11.7%→3.6%→0.6%。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「1990-91年，日经指数下跌了35%……日本央行在15个月里加息五次至6%的水平，快速加息直接导致日本股市见顶。」"] },
+          { n: 3, isCore: false, topic: "资产配置与出海", title: "港险四类风险", when: "06-24", desc: "汇率波动、资金进出多一步流程、分红非保证、提前退保损失。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「保险是长期配置工具，不是短期工具，所以需要选择适合自己规划。」"] },
+          { n: 4, isCore: false, topic: "周期与宏观", title: "投资有周期，不能刻舟求剑", when: "11-13", desc: "任何行业都有时代和周期；所有推演和预演都是阶段性的，超过时间点就不再合适。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「一切事物都是动态变化发展的，而非一成不变，不能刻舟求剑。」"] },
+          { n: 5, isCore: true, topic: "反人性与心态", title: "重实践，远离宏大叙事", when: "11-13", desc: "想而不干是空想，干而不想是蛮干；经历才属于自己的收获。宏大叙事是奶头乐、投资最大的毒药。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「宏大叙事是奶头乐，是投资最大的毒药，应该远离沉迷宏大叙事的群体。」"] },
+          { n: 6, isCore: true, topic: "资产配置与出海", title: "房产上升浪结束，主流转向金融资产", when: "11-13", desc: "过去二十年主要投资是房产；现在上升浪结束，未来主流从传统资产转向现代化金融资产。", src: "《转眼二十年~》", url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow", quotes: ["「未来的投资主流，也会从房产这类传统的资产，开始转向现代化金融资产。」"] },
+          { n: 7, isCore: false, topic: "反人性与心态", title: "耐心：做猎人，不做猎物", when: "11-25", desc: "真正让你优于常人的，不是频繁出手争小机会，而是耐心慎重地对待重大机会。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「咱是去做猎人的，狩猎，要做好准备（弹药），耐住性子。咱们不是去做猎物的，不要毛毛躁躁。」"] },
+          { n: 8, isCore: false, topic: "资产配置与出海", title: "信息源很重要：不用场内信息做场外投资", when: "11-25", desc: "原文「我从不用里面的信息来做外面的投资，这样往往会因为信息茧房而造成亏损」。", src: "《尽所能，敬所不能~》", url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ", quotes: ["「我从不用里面的信息来做外面的投资，这样往往会因为信息茧房而造成亏损。」"] }
+        ]
+      },
+      "2023": {
+        xinfa: [
+          { n: 1, isCore: false, topic: "周期与宏观", title: "不存在所谓的「封神」", when: "08-11", desc: "无非是看得远一些，提前去准备、去布局。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「其实不存在所谓的“封神”，无非是看得远一些，提前去准备、去布局。」"] },
+          { n: 2, isCore: false, topic: "周期与宏观", title: "经过周期的判断，是成熟市场的体现", when: "08-11", desc: "房企老板不理解为什么 PE 低；海外基金经理的逻辑来自完整下行周期后的阅历。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「经过周期、足够阅历的深入判断，是成熟市场、成熟机制和优秀经理人的集中体现。」"] },
+          { n: 3, isCore: false, topic: "反人性与心态", title: "拒绝公关，才能自由表达", when: "08-11", desc: "赚资本市场钱的人看不上公关费；保持距离是为了能相对自由地表达。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「赚资本市场钱的人，对于所谓的公关费是看不上的……这样我可以相对自由地表达。」"] }
+        ],
+        jiqiao: [
+          { n: 1, isCore: false, topic: "选股与估值", title: "用模型推演行业与企业走势", when: "08-11", desc: "构思框架以对冲基金模型为参照，交由技术人员开发；这是他早期的研究方法。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「把构思和框架大纲写下来，以对冲基金的模型为参照，让技术人员开发了新模型。」"] }
+        ],
+        gongke: [
+          { n: 1, isCore: false, topic: "选股与估值", title: "拆财报、挖隐藏项、算表外负债", when: "08-11", desc: "推演所需数据越详尽越精准：拆财报、挖隐藏项、推算表外负债、模拟现金流，再输入模型。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「拆解房企的财报，挖掘隐藏项，推算表外负债，模拟现金流变化等，然后输入模型，得到结果。」"] },
+          { n: 2, isCore: false, topic: "选股与估值", title: "看碧桂园的三条线：造血 / 输血 / 全产业链", when: "08-14", desc: "销售回款能否覆盖支出、外部融资是否真实到账、全产业链在下行期的反噬。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「最佳的救命方式，无非是恢复自身的造血功能，即自身的销售回款良好，能大部分覆盖支出。」"] },
+          { n: 3, isCore: false, topic: "选股与估值", title: "恒大赌房价，碧桂园省钱", when: "08-14", desc: "同样是高周转：恒大重土储赌上涨，碧桂园全产业链什么都自己做，靠极致节俭「省」出利润。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「恒大的玩法明显是赌房价上涨，“钱是赚出来的”；碧桂园是全产业链，“钱是省出来的”。」"] }
+        ]
+      },
+      "2022": {
+        xinfa: [
+          { n: 1, isCore: true, topic: "周期与宏观", title: "钱在找寻人，顺势很重要", when: "11-05", desc: "不是人赚钱，是钱在寻找它的主人；所以「顺势」比硬找钱更重要。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「从来不是人赚钱，是钱在找寻人，钱在寻找它的主人。所以“顺势”很重要。」"] },
+          { n: 2, isCore: false, topic: "资产配置与出海", title: "财富是升维的过程", when: "11-05", desc: "像从小城市到大城市、从贫困地区到发达地区；处在升维状态才会锐意进取。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「我们在追逐财富的过程，应该是一个升维的过程。」"] },
+          { n: 3, isCore: false, topic: "反人性与心态", title: "改变命运的抉择，看似寻常", when: "11-05", desc: "认真读书、选对行业、娶对的人、选对工作城市。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「人生中有很多时刻和抉择，看似寻常，实则改变命运：认真读书、选对行业、娶对的人、选对工作城市。」"] }
+        ],
+        jiqiao: [
+          { n: 1, isCore: true, topic: "选股与估值", title: "要么第一，要么唯一", when: "11-05", desc: "2019 年底调整仓位买龙头股，标准是「第一」或「唯一」。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「2019年底，开始调整仓位，买入一些龙头股，那时秉持的观念是“要么第一，要么唯一”。」"] },
+          { n: 2, isCore: false, topic: "仓位与风控", title: "趋势向下时，控情绪、仓位、资金", when: "11-05", desc: "情绪由弱转强时跟随主流；趋势向下时自我控制最重要，尤其是情绪、仓位和资金。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「市场趋势向下时，自我控制很重要，尤其是情绪、仓位和资金；把握市场心理，拥抱趋势。」"] },
+          { n: 3, isCore: false, topic: "周期与宏观", title: "不碰地产股就是趋势", when: "11-05", desc: "偶尔大涨不改整体向下的趋势和主流。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「现在不碰地产股就是趋势，虽然偶有大涨，但整体向下是趋势和主流。」"] }
+        ],
+        gongke: [
+          { n: 1, isCore: false, topic: "周期与宏观", title: "紧盯美联储加息主线", when: "11-05", desc: "2022 年境内基本没投资，顺着美元潮汐做境外投资理财。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「紧盯着美联储加息这条主线，顺应美元潮汐，做了点境外的投资和理财。」"] }
+        ]
+      }
+    };
+
+    const KID_THEMES = [
+      {
+        id: "kt-zql", num: "01", name: "自驱力", desc: "信任与尊重是土壤，情绪稳定是前提；兴趣→学习→乐趣→正向循环", count: "18 条", c: "#bf6544", s: "#fbeae2",
+        items: [
+          { n: 1, t: "总纲：信任与尊重 + 父母情绪稳定", ref: 4, note: "信任和尊重是充分必要外部条件，父母情绪稳定是前提；路径是兴趣→引导学习→好精神状态→感受乐趣→正向循环" },
+          { n: 2, t: "从兴趣入手，不攀比、按自己节奏", ref: 4, note: "发现长处和兴趣→支持鼓励→由此培养对学习重要性的认识，这是自驱力的入手点" },
+          { n: 3, t: "精神状态比学习习惯更重要", ref: 4, note: "先让孩子稳定保持在情绪积极向上的状态，学习计划才能顺利推进" },
+          { n: 4, t: "有效反馈 → 良好自我感觉 → 正向循环", ref: 4, note: "字被老师表扬后，主动想把数字和英语也写好；持续有效反馈、保持良好感觉，长此以往自驱力养成" },
+          { n: 5, t: "少物质奖励，多精神鼓励", ref: 4, note: "原文「很少给物质奖励，更多是精神鼓励」" },
+          { n: 6, t: "不批评，用提问引导（趴桌子案例）", ref: 4, note: "被老师提醒两次没有批评，而是问「你只是不知道小学和幼儿园不一样，对不？」让他感到被信任" },
+          { n: 7, t: "鼓励为自己争辩，尊重权利", ref: 4, note: "鼓励他在觉得自己被冤枉时，积极为自己争辩" },
+          { n: 8, t: "提前打预防针，一起做应对", ref: 4, note: "入园入学前先讲可能被批评、被欺负，再一起想对策；孩子面对这些事很从容" },
+          { n: 9, t: "偶尔经历挫折，但结果是成功的", ref: 4, note: "「迎难而上，坚持到底」的韧性没法速成，只能在生活中慢慢经历" },
+          { n: 10, t: "大儿子定义的「内在驱动力」", ref: 4, note: "自己决定自己做什么，把想做的事做得越来越好、有成就感，并助力自己超越原本的自己" },
+          { n: 11, t: "安全感／自我认同／底气／行动力四句话", ref: 5, note: "允许犯错给安全感，避免比较给自我认同，真心赞美给底气自信，持续鼓励给行动力" },
+          { n: 12, t: "陪大儿子搭风控体系", ref: 9, note: "已有雏形框架，未来几年重点搭建（12-08）" },
+          { n: 13, t: "情绪稳定是家庭底色", ref: 10, note: "好好说话、别吼叫发脾气，让家安静些；妈妈情绪稳定、不内耗，孩子才有安全感与富足的内心" },
+          { n: 14, t: "老三：鼓励多于批评，先当「小大人」沟通", ref: 11, note: "告诉他「你已经是小大人了，能把自己的学习和生活安排好」；同时始终培养换位思考的能力，才有同理心" },
+          { n: 15, t: "正反馈 → 成就感 → 自觉", ref: 11, note: "被信任、被理解、被允许时，人越自觉；做事有正反馈和成就感，就会喜欢去做、能坚持" },
+          { n: 16, t: "不被信任／允许／理解，就容易叛逆", ref: 11, note: "内在力量来自尊重与信任；希望孩子有适应力，能为自己人生负责" },
+          { n: 17, t: "内驱力的本质，是激活目标感", ref: 12, note: "人是需求驱动的，明白自己真正的需求并不容易；陪伴孩子时特别注重内驱力培养，本质上就是激活目标感" },
+          { n: 18, t: "对抗惰性的引力，靠目标感＋少年立标", ref: 12, note: "惰性像引力把人拉回平庸；他自认幸运，小时候遇到影响一生的人，少年立标、不迷茫" }
+        ]
+      },
+      {
+        id: "kt-hqx", num: "02", name: "好奇心", desc: "跟着兴趣追问，从地震、火箭到黑洞；父母要接得住问题", count: "6 条", c: "#d9822b", s: "#fbeeda",
+        items: [
+          { n: 1, t: "跟着兴趣走：地震 → 火箭航天 → 黑洞白洞", ref: 1, note: "三岁多揪着问地震，四岁多迷上火箭航天导弹，五岁能讲太阳系星球、黑洞白洞、爱因斯坦-罗森桥" },
+          { n: 2, t: "崇拜对象从爸爸换成马斯克", ref: 1, note: "觉得 SpaceX 能回收、重型猎鹰火箭运力无双很厉害" },
+          { n: 3, t: "被孩子问倒后不敢马虎", ref: 1, note: "答错一次被揪小辫子，此后父母必须持续学习才接得住问题" },
+          { n: 4, t: "路上讲泡沫史，孩子追问「为什么」", ref: 3, note: "小儿子问「为什么这种说法会泛滥」，大儿子问「如果有上帝视角，你会怎么做」" },
+          { n: 5, t: "看星舰发射，眼里有光", ref: 2, note: "小儿子说长大要造大火箭送爸爸去火星；多看看世界，提升见识、阅历、眼界、格局" },
+          { n: 6, t: "用孩子能懂的道理解释抽象概念（午睡案例）", ref: 4, note: "用「脑细胞休息后会恢复和裂变成长」解释午睡，孩子自己上床、自设闹钟、准时起床无起床气" }
+        ]
+      },
+      {
+        id: "kt-zzl", num: "03", name: "专注力", desc: "从兴趣出发练耐心；在游戏和木工、围棋里沉进去", count: "9 条", c: "#7f8d47", s: "#f0f2e0",
+        items: [
+          { n: 1, t: "老大：兴趣广泛，做事最专注最有耐心", ref: 4, note: "积木→编程／英语／游泳／滑板→经济学，都基于自身兴趣去学" },
+          { n: 2, t: "老三：用木工、围棋锻炼耐心和专注力", ref: 4, note: "活泼好动、耐心韧性欠缺，出数学天文题＋带做感兴趣的木工、围棋" },
+          { n: 3, t: "陪玩游戏必须全身心投入", ref: 1, note: "孩子掌握的知识越来越多、越来越难应付，「必须全身心投入，好在我也很享受这个过程」" },
+          { n: 4, t: "救灾总指挥：35 分钟把「统筹」拆成步骤", ref: 1, note: "先救人→了解受灾→请求支援→解决运力→医护药品→清障重建，全程用追问推进" },
+          { n: 5, t: "韧性靠经历，不靠说教", ref: 4, note: "「迎难而上，坚持到底」没法速成，偶尔经历挫折但最终设定的结果是成功的" },
+          { n: 6, t: "老二：思维逻辑清晰、做事有序有条理", ref: 4, note: "早识字、爱阅读听故事；要注意的是多户外运动" },
+          { n: 7, t: "老三注意力不集中、上课小动作多，我不在身边时放大", ref: 9, note: "没人时时引导，习惯与专注容易跑偏（12-08）" },
+          { n: 8, t: "无意识的小动作，提醒后自己调整", ref: 11, note: "老三小毛病较多，不说「你又怎样」，而是告诉他可以更注意些、把它调整过来（12-10）" },
+          { n: 9, t: "对小事有耐心，才能对大事保持耐心", ref: 12, note: "尽职尽责做好每一件小事，培养对小事的耐心；这是老三目前需要重点培养的点（12-11）" }
+        ]
+      },
+      {
+        id: "kt-xdl", num: "04", name: "行动力", desc: "知行合一，认知之外决定差距的另一半；带着做而不是讲道理", count: "9 条", c: "#c25b7c", s: "#fbe8ee",
+        items: [
+          { n: 1, t: "行动力是除认知外，另一个决定人与人差距的重要因素", ref: 2, note: "很多人只停留在「我只是个普通人，啥也做不了」的想的层面" },
+          { n: 2, t: "知行合一，财富只是认知的产物", ref: 2, note: "认知指导投资和生活；预期与结果的差距往往出在行动力和认知上" },
+          { n: 3, t: "从一开始就知道自己要什么，细分到每个阶段去完成", ref: 2, note: "目标规划明确→分阶段完成，希望孩子未来人生不跑题" },
+          { n: 4, t: "行动力来自持续鼓励", ref: 5, note: "与安全感、自我认同、底气自信并列为四句育儿心法" },
+          { n: 5, t: "财商三步：挣钱 → 存钱 → 钱生钱", ref: 6, note: "学习奖励、做家务、卖二手玩具、红包都能挣钱，攒到一定数量再投资" },
+          { n: 6, t: "十年带孩子实践价值投资", ref: 7, note: "不是讲道理，是带着做；自述效果显著高于大多数同龄人" },
+          { n: 7, t: "老三课堂自述：投资锻炼表达能力和执行力", ref: 6, note: "「通过言传身教的表达，让他知道如何受益」" },
+          { n: 8, t: "计划表自觉执行，到点关 iPad", ref: 4, note: "自己总结一天表现→申请奖励十分钟凑 30 分钟，到点准时关" },
+          { n: 9, t: "做好每一件事，哪怕是小事", ref: 12, note: "回答家族晚辈「是什么让你一步步走到现在」：一是运气好，二是目标感，三是做好每一件事（哪怕是小事）" }
+        ]
+      },
+      {
+        id: "kt-hxg", num: "05", name: "好习惯", desc: "前期习惯培养好，后面事半功倍；计划表与信守承诺是两根支柱", count: "9 条", c: "#8a5a2b", s: "#f7ecdc",
+        items: [
+          { n: 1, t: "前期习惯培养好，后面生活学习事半功倍", ref: 7, note: "同理心、换位思考的能力同样重要" },
+          { n: 2, t: "每年做计划表：要做的＋想做的＝松弛有度", ref: 4, note: "幼儿园大班起每年陪做，时间久了养成做事有规划有计划的习惯" },
+          { n: 3, t: "信守承诺，所以没有哭闹要手机", ref: 4, note: "该给的会给，不给的怎么哭闹都没用；表现不好连仅有的 20 分钟都会取消" },
+          { n: 4, t: "作息自己安排：准时起床、自设闹钟、到点关 iPad", ref: 4, note: "老大老二已过了需要一起做计划表的阶段，几点睡几点起自己安排得好好的" },
+          { n: 5, t: "新家规：周末一定团聚", ref: 8, note: "不管再忙周末一家人团聚；源于自己小时候和长大后父母都不在家的遗憾" },
+          { n: 6, t: "精英教育不靠烧钱", ref: 7, note: "核心做法和理念并不怎么花钱，关键是父母双方都参与，至少不拖后腿" },
+          { n: 7, t: "小时候把习惯培养好，跑偏及时引导纠正", ref: 9, note: "老三丢三落四、做事浮于表面，需要有人引领（12-08）" },
+          { n: 8, t: "父母先管住嘴：少唠叨，多笑", ref: 11, note: "这十来年父母一直在学会闭嘴、多笑；唠叨个不停、管不住嘴，本质上是一种语言暴力" },
+          { n: 9, t: "卓越不是结果，是习惯", ref: 12, note: "「卓越不是一个结果，是一种习惯。We are what we repeatedly do（你是谁，是由你重复做的事决定的）。」" }
+        ]
+      },
+      {
+        id: "kt-qtyx", num: "06", name: "亲子游戏", desc: "周末时间留给孩子，自创游戏地板上一坐就开玩", count: "7 条", c: "#b07a2a", s: "#fbf1e0",
+        items: [
+          { n: 1, t: "周末时间留给孩子，自创游戏陪玩", ref: 1, note: "地板上一坐就开玩；「游戏对小孩来说哪有什么意义，纯粹开心快乐，快乐中能学会思考就很好」" },
+          { n: 2, t: "积木城市 + 救灾总指挥（35 分钟）", ref: 1, note: "积木建城市、矿泉水瓶做高架、书本做桥面，再用地震情境展开救灾" },
+          { n: 3, t: "游戏里教统筹：从整体到细节", ref: 1, note: "用追问引导孩子自己想出方案——先救人、派直升机查看、请求支援、解决运力、取药、清障重建" },
+          { n: 4, t: "陪玩对父母也是学习和放空", ref: 1, note: "学会是为了拿起知识，放空是为了放下焦虑" },
+          { n: 5, t: "游戏设计没有标准答案", ref: 1, note: "作者只写概况，「比较简陋，大家做个参考，各自发挥」" },
+          { n: 6, t: "积木是老大的兴趣起点", ref: 4, note: "小时候到哪都带着，搭建筑、火箭、汽车，后来延伸到编程、英语、滑板、经济学" },
+          { n: 7, t: "木工、围棋也是游戏化的练习", ref: 4, note: "在感兴趣的活动中练耐心和专注" }
+        ]
+      }
+    ];
+
+    const KID_SOURCES = [
+      { id: 1, dt: "2023-07-29", tt: "《一场游戏》", who: "金不换（早期署名）", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ" },
+      { id: 2, dt: "2024-06-07", tt: "《习惯性跑题》", who: "天玑", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A" },
+      { id: 3, dt: "2024-09-01", tt: "《更可怕的泡沫~》", who: "天玑", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw" },
+      { id: 4, dt: "2024-09-04", tt: "《自驱力~》", who: "天玑", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ" },
+      { id: 5, dt: "2026-11-26", tt: "《又跌得鬼哭狼嚎了？》", who: "天玑", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA" },
+      { id: 6, dt: "2026-11-30", tt: "《再出发~》", who: "天玑", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw" },
+      { id: 7, dt: "2026-12-02", tt: "《突如其来的消息~》", who: "天玑", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q" },
+      { id: 8, dt: "2026-12-03", tt: "《立了份遗嘱~》", who: "天玑", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw" },
+      { id: 9, dt: "2026-12-08", tt: "《鬼故事又来了~》", who: "天玑", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA" },
+      { id: 10, dt: "2026-12-09", tt: "《一念即是命运~》", who: "天玑", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g" },
+      { id: 11, dt: "2026-12-10", tt: "《简短说个事~》", who: "天玑", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg" },
+      { id: 12, dt: "2026-12-11", tt: "《药不能停~》", who: "天玑", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ" }
+    ];
+
+    const KID_ARCHIVES = {
+      "2026": [
+        { n: 1, title: "家庭基金：一家人一起当股东", when: "12-01", desc: "和太太成立小家庭的投资基金（夫妻各 35%、5 个孩子各 5%），投前沿科技和医药研发，明确当作「交学费」。", src: "《那些过往的人~》", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", quotes: ["「最近跟我媳妇商量并成立了一个我们自己小家庭的投资基金。我们各认购35%，5个孩子各认购5%……就当交学费，再不济也能学到东西。」"] },
+        { n: 2, title: "让他们真的踩个坑", when: "12-01", desc: "故意用高风险投资当学费：没从富变穷，不知道人性多自私；没从穷变富，不知道人性多虚伪。", src: "《那些过往的人~》", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", quotes: ["「有时我也在想，怎么让他们踩个坑，亏笔钱，能学到些经验和教训。毕竟，还是需要在经历中去感受和面对人性这东西。」"] },
+        { n: 3, title: "允许犯错，是安全感的来源", when: "11-26", desc: "安全感源于允许犯错，自我认同需要避免比较，底气靠真心赞美，行动力来自持续鼓励。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「对于孩子来说，安全感源于允许犯错，自我认同需要避免比较，底气自信靠真心赞美，行动力来自持续鼓励。」"] },
+        { n: 4, title: "敢说不，得有人撑腰", when: "11-26", desc: "内核稳定和冒险精神都需要托底；创造力则要靠重视孩子的想法、不去压制。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「当然，敢于说不，需要有人撑腰。内核稳定、冒险精神要有托底和支持。」"] },
+        { n: 5, title: "钱是工具，买到的是时间", when: "11-30", desc: "平时就跟孩子聊钱、聊投资；金钱买不到幸福，但能买到时间。财富的意义是时间主权和选择权。", src: "《再出发~》", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw", quotes: ["「他们也知道，金钱买不到幸福，但能买到时间，钱只是个工具/媒介……财富的最终意义不是数字，而是时间主权，是选择权。」"] },
+        { n: 6, title: "把生活当成教材", when: "11-30", desc: "陪孩子绕小镇骑行，顺带讲小镇财政支出、自己家的税负去了哪；亲弟妹只能亲额头脸颊。", src: "《再出发~》", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw", quotes: ["「陪老大老二老三绕着小镇骑行，给他们介绍这个小镇的基本情况和财政支出等，让他们对我们家的税负支出用途和去向有所了解。」"] },
+        { n: 7, title: "十年带孩子走一遍价值投资", when: "12-02", desc: "不是讲道理，是带着做。今年带大儿子去了伯克希尔股东大会。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「这十年，我也引导自己的孩子在投资这条路上去实践价值投资，培育他们的财商，目前的效果确实很不错，显著高于大多数同龄人。」"] },
+        { n: 8, title: "习惯和同理心，要趁早", when: "12-02", desc: "前期习惯培养好了，后面的生活和学习都事半功倍。另一件是换位思考的能力。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「孩子的教育，前期的习惯很重要，这个培养好了，后面的生活和学习都事半功倍；另外就是同理心的培养，换位思考的能力。」"] },
+        { n: 9, title: "立第一份遗嘱，每五年更新", when: "12-03", desc: "和太太盘点各类资产做详细分配。约 <b>1/3 家庭资产</b>尚未装入两个传承分配工具，遗嘱主要补这一部分。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「最终还是立了第一份遗嘱，把各类资产盘点一番做个详细分配，后续每5年更新一次。」"] },
+        { n: 10, title: "防「被围猎」，靠教孩子看人", when: "12-03", desc: "工具解决一部分，真正的防范是在成长中引导他们看人。生活中让他们向妈妈看齐。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「除了通过工具解决，在成长过程中引导并教会他们看人，才是最佳防范方式。」"] },
+        { n: 11, title: "自信不是夸出来的", when: "12-03", desc: "是被尊重和爱出来的。能做的父母都做了，剩下的让孩子自然成长。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「孩子们从小就很自信，他们的自信不是夸出来的，是被尊重和爱出来的。」"] },
+        { n: 12, title: "新家规：周末一定团聚", when: "12-03", desc: "不管多忙，周末一家人团聚。他自己的遗憾是小时候和长大后回家，父母都不在。", src: "《立了份遗嘱~》", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", quotes: ["「打算立个家庭规矩:以后不管再忙，周末都要一家人团聚。」"] },
+        { n: 13, title: "陪大儿子搭风控体系", when: "12-08", desc: "大儿子已有风险体系雏形框架，未来几年重点陪他把风控体系搭建起来。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「现在大儿子已经开始有风险体系的雏形框架，未来几年，我会重点陪他把风控体系搭建起来。」"] },
+        { n: 14, title: "不给孩子金钱匮乏感教育", when: "12-09", desc: "童年家里一度返贫，父母从不进行金钱稀缺感/匮乏感教育，只说「暂时遇到困难会好起来」，因此内心富足、有安全感。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「童年时，家里一度返贫，但父母做得很好，从来不对我们进行金钱稀缺感和匮乏感的教育。」"] },
+        { n: 15, title: "父母学会闭嘴、多笑：唠叨是语言暴力", when: "12-10", desc: "这十来年父母一直在学闭嘴、多笑；唠叨个不停、管不住嘴，本质是一种语言暴力。", src: "《简短说个事~》", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg", quotes: ["「我们作为父母，这十来年也一直在学会闭嘴，多笑。我始终觉得，唠叨个不停，管不住嘴，本质上是一种语言暴力。」"] },
+        { n: 16, title: "内驱力培养的本质＝激活目标感", when: "12-11", desc: "尽职尽责做好每一件小事，培养对小事的耐心，才能对大事保持耐心。卓越不是结果，是习惯。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「陪伴孩子的过程中，特别注重他们内驱力的培养，从本质上来说，这就是在激活他们的目标感。」"] }
+      ],
+      "2024": [
+        { n: 1, title: "多看看世界，为人生大考题打基础", when: "06-07", desc: "看星舰发射眼里有光；提升见识、阅历、眼界、格局和耐心、韧性。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「今天陪娃们看星舰的第四次发射，看他们眼里有光的感觉，真好。」"] },
+        { n: 2, title: "给孩子配保单：18/30/50 岁的现金流", when: "06-24", desc: "18 岁每年领几万美元、30 岁婚嫁金十几万美元、50 岁退休金十几万美元。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「等他18岁时，每年领几万美元，作为自己独立生活的经济来源补充；30岁时，每年领取十几万美元的婚嫁金。」"] },
+        { n: 3, title: "路上给孩子讲泡沫史", when: "09-01", desc: "用《日本可以说不》引出宏大叙事与泡沫；孩子问「如果有上帝视角，你会怎么做」。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「一直听得很认真的大儿子，突然问:“如果有上帝视角，你会怎么做？”」"] },
+        { n: 4, title: "自己带大的孩子，更了解、沟通更顺畅", when: "09-04", desc: "三个孩子都是夫妻自己带在身边，一边工作一边带娃；阿姨偶尔搭把手，没有老人帮忙。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「自己从小带大的孩子，自己更了解，沟通起来也更顺畅。」"] },
+        { n: 5, title: "尊重与信任：像朋友谈心", when: "09-04", desc: "日常交流本着「尊重和信任」，家庭氛围轻松，鲜有鸡飞狗跳；这是自驱力的充分必要外部条件。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「信任和尊重，是培养娃自驱力的充分必要外部条件。」"] },
+        { n: 6, title: "冲突沟通三步：信任 → 同理 → 请求原谅", when: "09-04", desc: "先肯定本意不坏只是方式不对；再让他换位理解妈妈；最后问能不能原谅妈妈。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「先表达对他的信任，肯定他的本意和出发点不是坏的，只是方式不对；然后再让他换位思考……最后询问他能不能原谅妈妈。」"] },
+        { n: 7, title: "不批评，用提问引导（趴桌子案例）", when: "09-04", desc: "刚上小学被提醒两次，没有批评，而是问「你只是不知道小学和幼儿园不一样，对不？」。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「我没有批评他，而是问他“你只是刚去新的学校，不知道小学和幼儿园不一样，坐姿要端正，手要摆放在桌子上，对不？”」"] },
+        { n: 8, title: "父母情绪稳定是前提（摔倒案例）", when: "09-04", desc: "从火急火燎跑去抱、孩子哇哇大哭，改为平常心慢慢走过去——孩子自己爬起来拍拍手继续玩。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「父母的情绪稳定很重要，这是培养娃自驱力的前提条件。」"] },
+        { n: 9, title: "用孩子能懂的道理解释（午睡案例）", when: "09-04", desc: "把「脑力消耗」讲成脑细胞需要休息、休息后能恢复和裂变成长；孩子听完自己上床、自设闹钟。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「你只要让脑袋瓜里面的脑细胞休息一会，它们就会恢复和裂变成长，你不仅能有精神，还能越来越聪明。」"] },
+        { n: 10, title: "提前打预防针，一起做应对", when: "09-04", desc: "入园入学前先讲可能发生的（被批评、被欺负），再一起做应对——他们面对这些事很从容。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「上幼儿园和小学前，我们会告诉他，在学校里可能发生的一些情况……然后和他一起做应对举措。」"] },
+        { n: 11, title: "精神状态比学习习惯更重要", when: "09-04", desc: "兴趣入手→引导学习→好精神状态→学习中感受乐趣→正向循环，自驱力因此得成。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「培养精神状态比学习习惯更重要。从兴趣入手，引导学习，培养好精神状态，然后从学习中感受到乐趣，愈发热爱学习，形成了正向循环。」"] },
+        { n: 12, title: "每年计划表：要做的＋想做的＝松弛有度", when: "09-04", desc: "幼儿园大班起每年做计划表；小儿子自觉执行、到点关 iPad；信守承诺，所以没有哭闹要手机。", src: "《自驱力~》", url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ", quotes: ["「要做的就是上学/上课，想做的事他们的乐趣，把二者综合下来，就能做到松弛有度。」"] }
+      ],
+      "2023": [
+        { n: 1, title: "周末时间留给孩子，自创游戏陪玩", when: "07-29", desc: "地板上一坐就开始玩；游戏对孩子本无「意义」，开心快乐之余能学会思考就很好。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「其实游戏对小孩来说，哪有什么意义呢，纯粹就是觉得开心、快乐。在快乐的同时，能学会思考，就很好啦。」"] },
+        { n: 2, title: "救灾总指挥：从整体到细节教统筹", when: "07-29", desc: "积木城市＋地震：先救人 → 了解受灾情况 → 请求支援 → 解决运力 → 医护药品 → 清障重建，35 分钟把「统筹」拆成步骤。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「整场游戏结束，玩了35分钟，我口干舌燥，大早上的，牙还没刷。」"] },
+        { n: 3, title: "信心建立在安全感上", when: "07-29", desc: "情绪稳定、耐心、陪伴，让他在过程中学会思考（细节、逻辑、方向）和同理心。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「对于我来说，信心是建立在安全感上，他也是如此。」"] },
+        { n: 4, title: "学会是为了拿起知识，放空是为了放下焦虑", when: "07-29", desc: "陪玩对他自己也是学习和放空。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「在这个飞速发展的时代，一定要多学习，也一定要学会放空。学会是为了拿起知识，放空是为了放下焦虑。」"] },
+        { n: 5, title: "跟着兴趣走：地震 → 火箭 → 黑洞", when: "07-29", desc: "三岁问地震、四岁迷火箭航天、五岁聊黑洞白洞；崇拜对象一度从他换成马斯克。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「那段时间，他最崇拜的对象从我换成了马斯克，因为他觉得马斯克很厉害，Spacex能回收，重型猎鹰火箭运力无双。」"] },
+        { n: 6, title: "游戏设计没有标准答案", when: "07-29", desc: "他只是写个大概供读者参考，各自发挥。", src: "《一场游戏》", url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ", quotes: ["「今天简单写一些概况，比较简陋，大家做个参考，各自发挥。」"] }
+      ]
+    };
+
+    const SOC_DATA = {
+      "2026": [
+        { n: 1, title: "工业化前后半程，利好的人不一样", when: "09-17", desc: "前半程资金+劳动密集，利好绝大多数人；后半程资金+技术密集，只利好少数人，城市化见顶后资产不再普涨。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「工业化前半程，属于资金密集型+劳动密集型，利好绝大部分普通人……但工业化后半程，属于资金密集型+技术密集型，只利好有资金有技术的少数人。」"] },
+        { n: 2, title: "美元美债是「烂桃子里挑好的」", when: "09-17", desc: "背后是美国信用体系；直接+间接持有美债全球前二，美元外汇储备全球第一。别用情绪替换客观规律。", src: "《等下一个春天~》", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", quotes: ["「美元和美债只不过是一种凭证而已，背后是老美的信用体系……属于在一众烂桃子中，挑个相对好的。」"] },
+        { n: 3, title: "死于欲望和野心太大", when: "12-01", desc: "过去十几年加杠杆炒房、炒股的人，后来大多数破产，少数断臂求生。「稳一点挺好的。」", src: "《那些过往的人~》", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", quotes: ["「企业和个人往往死于欲望和野心太大，稳一点挺好的。」"] },
+        { n: 4, title: "AI 的信用风险", when: "11-26", desc: "市场对 AI 投资回报的预期和落地是核心问题：资本开支的信用风险、高估值遇信用利差重定价。", src: "《又跌得鬼哭狼嚎了？》", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", quotes: ["「现阶段表现为AI资本开支的信用风险，AI高估值遇到信用利差重新定价，AI链条的信用收缩。」"] },
+        { n: 5, title: "选择比努力重要", when: "12-01", desc: "往错误的方向努力，只会得到更大的错误。折腾要有「远见」：找对方向、看清趋势、顺势而为。", src: "《那些过往的人~》", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", quotes: ["「选择比努力重要，努力的方向很重要，往错误的方向努力，结果只能是更大的错误。」"] },
+        { n: 6, title: "10 年期美债 4.86% → 4.99%", when: "11-26 / 12-11", desc: "历史上突破 5%，美股都有较大回调。美债收益率是隐性天花板，过高则会压制股票估值。", src: "两篇对照", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「历史上美债收益率突破5%，美股都有较大幅度的回调，这次也不例外。」"] },
+        { n: 7, title: "拆「捞」：看着无本万利，实是重资产", when: "12-04", desc: "四层成本：美貌门槛 → 持续包装烧钱 → 需求端僧多粥少、极度内卷 → 时间窗短，后浪拍前浪。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「没有人能永远年轻，但永远有人年轻，后浪拍死前浪，可能饭刚端起来，就被打翻了。」"] },
+        { n: 8, title: "嫉妒大于仇恨", when: "12-04", desc: "见识越浅薄的人越容易嫉妒，会本能地诋毁攻击所有比自己优秀的人。他的处理是<b>一句话不说，直接拉黑</b>。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「嫉妒大于仇恨，见识越浅薄的人，对他人越容易有嫉妒心。」"] },
+        { n: 9, title: "赶上红利，主要是运气好", when: "12-06", desc: "读书纯自愿、工作到处招人；换成藤校 / C9 遍地、内卷到今天的版本，他说自己「清北和藤校没我什么事」。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「赶上了时代发展的红利和风口，主要是运气好，才有今天的一切。」"] },
+        { n: 10, title: "守住一个家，就已耗尽全力", when: "12-06", desc: "回顾儿时身边的人：大多数仅仅守住一个家、维持生计，就已经耗尽全部力气。", src: "《又是亏钱的一天~》", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", quotes: ["「曾经年少不知谋生的艰难，长大后才懂养家的不易。」"] },
+        { n: 11, title: "人一生中最重要的投资，是找伴侣", when: "12-02", desc: "同频、志同道合，能热爱你的事业更好；善良和聪明能兼顾是上上之选，不行就<b>品行优先</b>。", src: "《突如其来的消息~》", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", quotes: ["「人一生中最重要的投资，是找伴侣……别找问题和麻烦的制造者，不然整个家庭会特别内耗。」"] },
+        { n: 12, title: "一生的三道坎", when: "12-04", desc: "<b>① 注重身体健康</b>（活 82 岁不到 3 万天）；<b>② 认清自己的生理特质</b>；<b>③ 找到赚钱与爱好的交点</b>。", src: "《一生的三道坎~》", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", quotes: ["「活82岁也就不到3万天，很多人已经过完了人生的一半。」"] },
+        { n: 13, title: "年轻人的迷茫与持续学习", when: "12-07", desc: "学校教的知识几年后会被淘汰，真正有用的是发现机会并变成产业、持续学习。中年再就业是「工作找人」。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「人到中年再就业，不是人找工作，是工作找人。」"] },
+        { n: 14, title: "交朋友的标准：远离嫉妒", when: "12-07", desc: "善良正直、靠谱务实、聪明兼备的人最适合做朋友。嫉妒就是「看不上你这个人，却看上了你拥有的东西」。", src: "《乡音难改~》", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", quotes: ["「看不上你这个人，却看上了你拥有的东西，这就是嫉妒。」"] },
+        { n: 15, title: "历史只向最小阻力方向发展", when: "12-08", desc: "历史没什么规律，只向最小阻力方向发展，与热力学定律一致；不付出成本只许愿是痴人说梦，唯有自渡。", src: "《鬼故事又来了~》", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", quotes: ["「历史没有什么规律，历史只向最小阻力方向发展，与热力学定律一致……唯有自渡而已。」"] },
+        { n: 16, title: "有钱买到的自由，是距离和安静", when: "12-09", desc: "距离本身就是财富，可以选择让谁离你多远；不和陌生人共享任何一块天花板。", src: "《一念即是命运~》", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", quotes: ["「有钱后买到的自由，其实是距离和安静。距离本身就是财富，可以选择让谁离你多远。」"] },
+        { n: 17, title: "体制外的尽头多是失业；借出去的钱当没这笔", when: "12-11", desc: "大多数人工作的尽头是失业，工资不随年龄上升反而越来越低；关系好的借点出去就没打算要回来，不想借成仇人。", src: "《药不能停~》", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", quotes: ["「放眼望去，过去几十年，除了在体制内大多数人工作的尽头是失业，只有少数人能躲开。」"] }
+      ],
+      "2025": [
+        { n: 1, title: "保司乱象：踩雷、粉饰、左手倒右手", when: "09-09", desc: "有保司踩中内地地产雷、靠汇率弥补仍未达标；有的资本运作粉饰账目。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「有的保司过于激进，在过去五六年踩中了内地房地产这个雷，最终收益率远远没有达到当初的预期值。」"] },
+        { n: 2, title: "选经纪人：人对了，事就对了", when: "09-09", desc: "不找无牌照的野生经纪人，也不找入行不久的；要选头部顶尖。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「在香港投保，很重要的一点，是要选对人，人对了，事就对了。」"] },
+        { n: 3, title: "顶尖的人最基础是专业、踏实、务实", when: "09-09", desc: "经纪人做到全港前十、公司合伙人；给自己配助理团队做配套服务。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「每个能走到行业顶尖位置的人，都有其过人之处。但最基础的，还是专业、踏实、务实，做人做事清楚。」"] },
+        { n: 4, title: "懂取舍的人往往很有前途", when: "09-09", desc: "美股机会出现时他劝经纪人专注本行；她听进去了，没买美股。", src: "《拨开云雾~》", url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw", quotes: ["「结果还真听进去了，没买美股，专注做自己的行业。很懂取舍的人，往往很有前途。」"] }
+      ],
+      "2024": [
+        { n: 1, title: "高考不是分水岭，羊水和炒A股才是", when: "06-07", desc: "高三多半是智力与知识巅峰；之后增加的是经验与阅历。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「或许，高考并不意味着一切，也不是人生的分水岭，羊水和炒A股才是。」"] },
+        { n: 2, title: "学长的路径：从省榜眼到相妻教子", when: "06-07", desc: "top2 经济→HYP 交换→小摩→创业→2019 退休→梭哈美元资产。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「大概在2019年底，他觉得环境变了，遂以不到四十岁的年纪选择退休，在家相妻教子。」"] },
+        { n: 3, title: "一切的终点都是生活", when: "06-07", desc: "会生活的人才是赢家；很多人走着走着就忘了为什么出发。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「一切的终点，都是生活，这才是人生的终极考题，会生活的人，才是赢家。」"] },
+        { n: 4, title: "众生各有宿命与认知", when: "06-07", desc: "英伟达与大饼：有人赚钱、有人当骗局、有人观望、有人行动。", src: "《习惯性跑题》", url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A", quotes: ["「世上芸芸众生，各有各的宿命，各有各的认知。」"] },
+        { n: 5, title: "宏大叙事泡沫比经济泡沫更可怕", when: "09-01", desc: "民族自豪感易变成对胜利的贪婪、对失败的恐惧，受挫后滑向躺平。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「宏大叙事泡沫的破灭，比经济泡沫破灭更可怕。」"] },
+        { n: 6, title: "日本 30 年：从膨胀到躺平", when: "09-01", desc: "就业冰河期一代在泡沫巅峰摔碎；30 年后才与宏大叙事和解。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「日本人用了30年的时间，苦涩地与雄心勃勃的宏大叙事完成和解。」"] },
+        { n: 7, title: "温水煮青蛙式的历史体感", when: "09-01", desc: "今天一根大棒明天一颗萝卜，铁幕上总有透光的缝隙。", src: "《更可怕的泡沫~》", url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw", quotes: ["「今天一根大棒，明天一颗萝卜，逐渐笼罩的铁幕上，总有透光的缝隙，给人事情总会好起来的假象。」"] },
+        { n: 8, title: "内地访客赴港投保创历史第二", when: "06-24", desc: "2024 一季度 156 亿港元，同比涨 62.5%，仅次于 2016 年。", src: "《旧事重提》", url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w", quotes: ["「24年一季度，内地访客赴港投保保费156亿港元，同比上涨62.5%，保费规模达历史第二高。」"] }
+      ],
+      "2023": [
+        { n: 1, title: "碧桂园的命门：高周转玩不动", when: "08-14", desc: "土储约 60% 在三四线及以下，其余多在一二线近郊远郊；1–7 月销售额较 2021 年下降 61%。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「“高周转”玩不动了，但高周转的伴生产物“高杠杆”、“高负债”依然存在，这俩会不断吞噬企业的利润。」"] },
+        { n: 2, title: "融资通道肉眼可见地收缩", when: "08-14", desc: "海外融资基本断绝，境内授信、发债、增发真正到账多少存疑；金融机构因风控主动避开高风险项目。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「金融机构不是慈善机构，出于风险管控的原因，会主动避开高风险的项目和企业，除非是任务。」"] },
+        { n: 3, title: "全产业链：市场好省钱，市场差成累赘", when: "08-14", desc: "小鸡跟着母鸡扩张能省利润；市场差时自身要缩编，反而拖累母体。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「在市场差时，又需要缩编，不仅不能给碧桂园供血，还会成为“累赘”。」"] },
+        { n: 4, title: "学习高周转的房企，一一趴下", when: "08-14", desc: "一个时代终于逝去。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「至此，学习碧桂园高周转的房企，已经一一趴下，一个时代终于逝去。」"] },
+        { n: 5, title: "总以为自己足够强大，根本不会倒下", when: "08-14", desc: "他称这是关于人类劣根性的故事，并引《大而不倒》。", src: "《碧桂园还有救吗？》", url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA", quotes: ["「人们很容易犯下这样的错误:总以为自己足够强大，根本不会倒下。事实是并非如此。」"] },
+        { n: 6, title: "早期搞钱经历，完成原始积累", when: "08-11", desc: "初中代写作业、大学开酒吧、美国留学生论文代写，前后做了 5 年，税后利润两三百万美元+。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「一年下来的税后利润，两三百万美元+。这项业务，前后做了5年整，助我完成了最初级阶段的资本积累。」"] },
+        { n: 7, title: "「高华」互踩，印度人在外真团结", when: "08-11", desc: "早期在海外发展合伙人时遭举报，此后与这类圈子保持距离。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「虽然印度经常被我们吐槽阿三，但他们在外是真团结。」"] },
+        { n: 8, title: "更愿意关注行业与企业的内在问题", when: "08-11", desc: "相比热搜上的情色瓜，他宁愿拆一家企业。", src: "《搞钱~》", url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg", quotes: ["「相比那些情色类的瓜，我更愿意关注一个行业、一家企业的内在问题。」"] }
+      ],
+      "2022": [
+        { n: 1, title: "谁在定义财富", when: "11-05", desc: "有人为别人定义的财富耗尽一生，有人忙着定义什么才是财富。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「有的人成天为了别人定义的财富耗尽一生，有的人正在忙着定义到底什么才是财富。」"] },
+        { n: 2, title: "地产股的体验", when: "11-05", desc: "现在买地产股，能体验「钱不是大风刮来的，但像是被大风刮走的」。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「能体验一下“钱不是大风刮来的，但像是被大风刮走的”。」"] },
+        { n: 3, title: "同一句话，男女理解不同", when: "11-05", desc: "「没衣服穿」：女生是没新衣服穿，男生是没干净衣服穿——文字被误读是常态。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「文字这东西，每个人阅读时，理解的角度和带着的情绪、感情是不一样的。」"] },
+        { n: 4, title: "大环境不好时，公司能持平就挺好", when: "11-05", desc: "不裁员不降薪，没什么追求。", src: "《想不出标题》", url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ", quotes: ["「大环境这样，公司能盈亏持平，不裁员不降薪就行了，没什么追求。」"] }
+      ]
+    };
+
+    const QUOTES_DATA = {
+      "2026": [
+        { text: "市场就是这样，只要一暴跌，各种利空消息就满天飞，各种鬼故事也紧接着来了。", from: "12-08《鬼故事又来了~》" },
+        { text: "最好的赌技就是不要赌。", from: "12-08《鬼故事又来了~》" },
+        { text: "A股涨了我赚不到，跌了我也没被割过。这不也挺好的？", from: "12-08《鬼故事又来了~》" },
+        { text: "用感性去做理性的事，结果会很糟。", from: "12-08《鬼故事又来了~》" },
+        { text: "历史没有什么规律，历史只向最小阻力方向发展，与热力学定律一致。唯有自渡而已。", from: "12-08《鬼故事又来了~》" },
+        { text: "做投资，最重要的是应对，而不是预测。", from: "09-17《等下一个春天~》" },
+        { text: "任何人赚到钱，想挣脱返贫的终局，除了研究周期，就是研究人性。", from: "09-17《等下一个春天~》" },
+        { text: "掌握生产资料，是挣钱向赚钱转变的开始。", from: "09-17《等下一个春天~》" },
+        { text: "人到中年，不能再返贫，不能再阶层滑落，这是我做投资的首要前提。", from: "11-24《真刺激~》" },
+        { text: "在最能赚到钱的时候，千万不要以为自己能一直赚那么多钱，或许就是短暂的几年。", from: "11-24《真刺激~》" },
+        { text: "会买的不如会卖的。", from: "11-26《又跌得鬼哭狼嚎了？》" },
+        { text: "财富的最终意义不是数字，而是时间主权，是选择权。", from: "11-30《再出发~》" },
+        { text: "熊市是甜蜜的加仓点，是财富的放大器；机会是跌出来的，风险是涨出来的。", from: "12-02《突如其来的消息~》" },
+        { text: "投资的本质就是理解生意。仓位管理是一切的核心和精髓。", from: "12-02《突如其来的消息~》" },
+        { text: "全部都是进取型的产品，尤其一上来就满仓、上杠杆，这不是投资，这是「拼命」。", from: "12-02《突如其来的消息~》" },
+        { text: "人一生中最重要的投资，是找伴侣。", from: "12-02《突如其来的消息~》" },
+        { text: "孩子们从小就很自信，他们的自信不是夸出来的，是被尊重和爱出来的。", from: "12-03《立了份遗嘱~》" },
+        { text: "错过在股市里是常态，有很多自己确实看不懂，没把握的就不碰了。", from: "12-04《一生的三道坎~》" },
+        { text: "最佳策略是哑铃策略，两边配置，保留底仓，其余的轮动配置，不至于东奔西跑两边挨打。", from: "12-04《一生的三道坎~》" },
+        { text: "如果收益率曲线是狗啃似的锯齿状，那就是控回撤做得很一般。", from: "12-07《乡音难改~》" },
+        { text: "用自然界的说法，是菜鸡才需要成群结队，没有自己的内核。", from: "12-07《乡音难改~》" },
+        { text: "流动性决定财富韧性。很多时候，是置身其中，还是站在岸边，一念即是命运。", from: "12-09《一念即是命运~》" },
+        { text: "好好说话就是一个家庭最好的风水。距离本身就是财富，可以选择让谁离你多远。", from: "12-09《一念即是命运~》" },
+        { text: "唠叨个不停，管不住嘴，本质上是一种语言暴力。人越被信任、越被理解、越被允许的时候，他自觉就越强大。", from: "12-10《简短说个事~》" },
+        { text: "在通胀持续在高位时，美联储的加息是不会停下的，加息被视为那个降压药，药不能停。", from: "12-11《药不能停~》" },
+        { text: "目标感这是世界上最强大的力量。卓越不是一个结果，是一种习惯。", from: "12-11《药不能停~》" }
+      ],
+      "2025": [
+        { text: "内地保险和香港保险，没有绝对的好与坏，各有各的优缺点，适合自己的才是最好的。", from: "09-09《拨开云雾~》" },
+        { text: "投资是一项长期的事，是一场马拉松，在这个过程中，风控是第一位，稳健型的往往风控不错。", from: "09-09《拨开云雾~》" },
+        { text: "保司风格稳健、专注做投资而非宣广、资金池投向清楚且有自己优势地位、历史分红实现率高的产品，一般会是优质产品。", from: "09-09《拨开云雾~》" },
+        { text: "在香港投保，很重要的一点，是要选对人，人对了，事就对了。", from: "09-09《拨开云雾~》" },
+        { text: "每个能走到行业顶尖位置的人，都有其过人之处。但最基础的，还是专业、踏实、务实，做人做事清楚。", from: "09-09《拨开云雾~》" },
+        { text: "很懂取舍的人，往往很有前途。", from: "09-09《拨开云雾~》" }
+      ],
+      "2024": [
+        { text: "不在推土机面前捡钢镚，不在山洪面前捡矿石。", from: "11-13《转眼二十年~》" },
+        { text: "想而不干是空想，干而不想是蛮干。", from: "11-13《转眼二十年~》" },
+        { text: "宏大叙事是奶头乐，是投资最大的毒药，应该远离沉迷宏大叙事的群体。", from: "11-13《转眼二十年~》" },
+        { text: "钱（货币），是价值的体现（表现形式），而价值是认知的反馈。", from: "11-13《转眼二十年~》" },
+        { text: "买在无人问津处，卖在人声鼎沸时。", from: "11-13《转眼二十年~》" },
+        { text: "市场永远不会错，个人的观点往往错。", from: "11-25《尽所能，敬所不能~》" },
+        { text: "不怕踏空，就怕踩坑。", from: "11-25《尽所能，敬所不能~》" },
+        { text: "止损重要，止赚更重要。", from: "11-25《尽所能，敬所不能~》" },
+        { text: "信任和尊重，是培养娃自驱力的充分必要外部条件。", from: "09-04《自驱力~》" },
+        { text: "父母的情绪稳定很重要，这是培养娃自驱力的前提条件。", from: "09-04《自驱力~》" },
+        { text: "培养精神状态比学习习惯更重要。", from: "09-04《自驱力~》" },
+        { text: "一切的终点，都是生活，这才是人生的终极考题，会生活的人，才是赢家。", from: "06-07《习惯性跑题》" },
+        { text: "磨难本身并没有什么特别的意义，磨难只会帮你认清自己，到底是什么成色。", from: "06-07《习惯性跑题》" },
+        { text: "宏大叙事泡沫的破灭，比经济泡沫破灭更可怕。", from: "09-01《更可怕的泡沫~》" }
+      ],
+      "2023": [
+        { text: "游戏对小孩来说，哪有什么意义呢，纯粹就是觉得开心、快乐。", from: "07-29《一场游戏》" },
+        { text: "对于我来说，信心是建立在安全感上。", from: "07-29《一场游戏》" },
+        { text: "一定要多学习，也一定要学会放空。学会是为了拿起知识，放空是为了放下焦虑。", from: "07-29《一场游戏》" },
+        { text: "有钱的学渣越多，钱越好赚。", from: "08-11《搞钱~》" },
+        { text: "其实不存在所谓的“封神”，无非是看得远一些，提前去准备、去布局。", from: "08-11《搞钱~》" },
+        { text: "懂财报的，不一定懂房地产行业的各种内情，懂内情的，不一定懂财报。", from: "08-11《搞钱~》" },
+        { text: "有时候，人和“狗”的差距，比人和狗的差距还要大。", from: "08-14《碧桂园还有救吗？》" },
+        { text: "人生毫无意义，再不有趣一点，还干嘛啊~", from: "08-11《搞钱~》" }
+      ],
+      "2022": [
+        { text: "有的人成天为了别人定义的财富耗尽一生，有的人正在忙着定义到底什么才是财富。", from: "11-05《想不出标题》" },
+        { text: "从来不是人赚钱，是钱在找寻人，钱在寻找它的主人。", from: "11-05《想不出标题》" },
+        { text: "现在不碰地产股就是趋势，虽然偶有大涨，但整体向下是趋势和主流。", from: "11-05《想不出标题》" },
+        { text: "我们在追逐财富的过程，应该是一个升维的过程。", from: "11-05《想不出标题》" },
+        { text: "人生中有很多时刻和抉择，看似寻常，实则改变命运。", from: "11-05《想不出标题》" }
+      ]
+    };
+
+    const ARTICLES_ARCHIVE = [
+      {
+        year: "2026", count: "14 篇", open: true,
+        items: [
+          { dt: "20261211", tt: "药不能停~", ln: "约 1800 字", pub: "2026-12-11 08:32（美国）", author: "天玑（原创）", url: "https://mp.weixin.qq.com/s/7rYjZYQcVhZJaJe6hvy3zQ", paras: ["标普500暴跌2.91%，纳指跌3%；标普500指数有11个板块全部收跌，VIX飙升27%。核心CPI升至2.9%，美联储预计明年会加息2-3次。", "10年期美债收益率一度达到4.99%，美债收益率是隐性天花板，过高则会压制股票估值。高通胀如同高血压，美联储加息被视为降压药，药不能停。", "大饼跌6.8%，回落至4.7万美元，创富最佳风口期已过，只适当配置投资资产的3%，纯现货，作为投资版图的卫星。", "回答家族晚辈：是什么让你走到现在？一是运气好，二是目标感，三是做好每一件事（哪怕是小事）。内驱力培养本质就是激活目标感。卓越不是结果，是一种习惯。"] },
+          { dt: "20261210", tt: "简短说个事~", ln: "约 1900 字", pub: "2026-12-10 20:02（美国）", author: "天玑（原创）", url: "https://mp.weixin.qq.com/s/BHSq7wkUfphs7zNHDVbdxg", paras: ["回应近期自媒体封号潮造谣：没精力也没举报，只投诉过一次搬运标原创；历史文章下架是出于风控，旧账必须给新规让路。提醒关注网信办与平台官方合规公告。", "纳指100静态PE 26.22倍（36年45%分位），远期PE 21.15倍（24年中位数附近）；会不会继续跌，关键前提是企业盈利预期不能断崖式下修。", "亲子沟通：老三小毛病多，我们更多是鼓励而非批评，把他当「小大人」沟通；父母这十来年一直在学会闭嘴、多笑，唠叨本质上是一种语言暴力。"] },
+          { dt: "20261209", tt: "一念即是命运~", ln: "约 2466 字", pub: "2026-12-09 14:02（美国）", author: "天玑（原创）", url: "https://mp.weixin.qq.com/s/gqa_jV0dZ2GmdpVMbpFx4g", paras: ["稳健型账户的调仓已经完成；进取型不变，防守型很干净、纯粹。创新高的现金储备起到了很好的缓冲作用，现在持仓体量更大，结构也更合理。流动性决定财富韧性。", "美股牛长熊短，长期在场是最佳选择，边做边看边调整最合理。看全球资金和人才流向做区域配置（美股、香港/新加坡）。CRS合规即可，征税只针对收益不针对本金。", "环境影响人，有钱后买到的自由是距离和安静。好好说话就是一个家庭最好的风水。"] },
+          { dt: "20261208", tt: "鬼故事又来了~", ln: "约 2102 字", pub: "2026-12-08 09:17（上海）", author: "天玑（原创）", url: "https://mp.weixin.qq.com/s/h5mlWKtTMpB8tGn-5EDiAA", paras: ["特斯拉与SpaceX合并告吹暴跌10%，持仓不到1%（460-490高点已减绝大部分）；英伟达暴跌5.7%+，最后一个防守节点改分拆式应对；博通/AMD高位减仓纯负成本。", "大饼4.72万美元，6成仓、成本4.58万美元，余下4成仓位等机会。汇率出手线从7.35移至6.6左右（已出手3次）。彻底远离大A和大中概。", "陪大儿子搭风控体系雏形框架；回答老二历史规律：历史没有什么规律，只向最小阻力方向发展，唯有自渡而已。"] },
+          { dt: "20261207", tt: "乡音难改~", ln: "约 1900 字", pub: "2026-12-07 08:48（浙江）", author: "天玑", url: "https://mp.weixin.qq.com/s/AcrizFrEwf7j7b3XhSyDsg", paras: ["美股即将进入23×5交易模式。大饼在35%基础上右侧新增一笔买入增至60%（成本4.58万美元），余40%等机会；标普500找合适点位再买一笔。", "稳健和防守收益率曲线好看；如果曲线是狗啃似的锯齿状，说明控回撤做得很一般。24年初149.3万份样本调研：加群者操作不当概率高达9成、下跌回撤高11个百分点。", "回乡参加大伯葬礼，与15-25岁年轻后辈聊持续学习能力与交友标准（远离嫉妒心强的人）。"] },
+          { dt: "20261206", tt: "又是亏钱的一天~", ln: "约 1900 字", pub: "2026-12-06 08:04（浙江）", author: "天玑", url: "https://mp.weixin.qq.com/s/s94R-8lNV1HrL5nvUgKFIg", paras: ["标普-1.47%、纳指-2.37%；芯片股普跌，英伟达-7.8%等最后一笔机会。进取浮盈跌破10%，稳健浮盈维持14%+，防守浮盈12%左右。下跌前6.5成仓、现金储备34.5%；48个挂单点位未触发。", "港股唯一持仓个股加仓，浮亏7.5%等筑底信号；大饼按节奏加到35%+。回顾2022年全年下跌锻炼出的心态。", "自24年三季度末以备孕为契机坚持锻炼至今，身体状况达到近年最好阶段。"] },
+          { dt: "20261204", tt: "一生的三道坎~", ln: "约 2261 字", pub: "2026-12-04 11:04（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/vKmA-vXanQaaILWN1LE-TQ", paras: ["网络安全龙头从180-190涨到460+，明确记「错过了」；在看非龙头优质企业。最佳策略是哑铃策略，最实用的是直接配置标普500与纳指100宽基指数。宣布投资记录转移到AI。", "拆解「捞」的商业模式四层成本，说明如何层层拆解找护城河。", "人到中年需跨过三道坎：注重身体健康（活82岁不到3万天）、认清生理特质、找到赚钱与爱好的交点。"] },
+          { dt: "20261203", tt: "立了份遗嘱~", ln: "约 2381 字", pub: "2026-12-03 19:21（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/hJZY1hw6NEfLSRKuErcliw", paras: ["按兵不动等机会点；大饼暴跌超12%最低5.22万美元，已建10%、余90%未打。梳理内地居民美股开户与CRS/FATCA税务及银行风控规则。", "和太太立第一份遗嘱（每5年更新），补充约1/3未装入传承工具的资产。立下新家规：以后不管再忙，周末都要一家人团聚。"] },
+          { dt: "20261202", tt: "突如其来的消息~", ln: "约 2780 字", pub: "2026-12-02 08:05（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/2-UQyu5LW0IN_bguRBub3Q", paras: ["悼念巴菲特（96岁高寿），回顾2011年读致股东信、2015年领悟「投资的本质就是理解生意」并买入伯克希尔持有至今。", "完整阐述「科技巨头 vs 防守端低风险资产」跷跷板轮动机制与宽基做轴；披露三大账户已无浮亏个股，清仓诺和诺德、留礼来。", "公布每周运动表；阐述人一生最重要的投资是找伴侣，以及「投资家」五要素。"] },
+          { dt: "20261201", tt: "那些过往的人~", ln: "约 2451 字", pub: "2026-12-01 10:15（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/usz3FtnPWI8UV_irb6Zf9g", paras: ["稳健型账户宽基占比回升至69%（QQQ/SPY/VOO/RSP/TQQQ）；分析土地出让金从2021年8.7万亿降至2026年1-10月1.85万亿后的财政逻辑与「安全社会」特征。", "成立家庭高风险投资基金（夫妻各35%、5个孩子各5%），当作交学费让孩子在真实盈亏中感受风险。"] },
+          { dt: "20261130", tt: "再出发~", ln: "约 2264 字", pub: "2026-11-30 08:16（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/pOPwTxOaetPV7me4ApEBEw", paras: ["进取账户超10%重仓有4只个股；防守账户2只个股各减30%进短债，长期目标只留美债+美债ETF+伯克希尔。投喂十几年投资数据给AI训练新修正系数，准确度提升17%。", "记录老三在课堂分享「挣钱→存钱→钱生钱」财商三步与想当投资家的理想。"] },
+          { dt: "20261126", tt: "又跌得鬼哭狼嚎了？", ln: "约 2975 字", pub: "2026-11-26 07:47（新加坡）", author: "天玑", url: "https://mp.weixin.qq.com/s/7_hBbrkE10jpcc9g32huXA", paras: ["现金储备13%（其中6%放回短债）；复盘高位减仓20-30%再补回的胜率（亚马逊未补，特斯拉减至1%左右，SpaceX 2022年300万买入已涨8-9倍）。", "育儿四句话：安全感源于允许犯错，自我认同避免比较，底气自信靠真心赞美，行动力来自持续鼓励。"] },
+          { dt: "20261124", tt: "真刺激~", ln: "约 2147 字", pub: "2026-11-24 08:48（中国香港）", author: "天玑", url: "https://mp.weixin.qq.com/s/1mkKlPVVqlBFYkGFpg6uaQ", paras: ["英伟达单日暴涨31.5%至165美元，进取账户英伟达占比超43%、持股创新高。披露三账户比例失衡为 46%:25%:29%，后期需再平衡。", "回顾20多岁年入300多万美元后二次创业负债数千万的经历，确立「人到中年不返贫」的首要前提。"] },
+          { dt: "20260917", tt: "等下一个春天~", ln: "约 2178 字", pub: "2026-09-17 10:23（美国）", author: "天玑", url: "https://mp.weixin.qq.com/s/mm-VTFivbISME858LIdzqQ", paras: ["美联储加息25基点，强调「应对大于预测」、动态发展眼光与信息溯源（不用在岸信息买离岸资产）。", "剖析工业化前半程与后半程的分配差异，以及从「挣钱」向掌握「生产资料赚钱」的跃迁。"] }
+        ]
+      },
+      {
+        year: "2025", count: "1 篇", open: false,
+        items: [
+          {
+            dt: "20250909",
+            tt: "拨开云雾~",
+            ln: "约 3200 字",
+            pub: "2025-09-09 19:05",
+            author: "天玑",
+            url: "https://mp.weixin.qq.com/s/BuB-cKRKoX3yfoiPHk-KFw",
+            paras: [
+              "系统解析港险底层逻辑、保司风格与资金池穿透标准：资金池投向超过 10% 不明会影响收益率，低于 8% 一般问题不大；历史分红实现率 95–100%+ 为佳。",
+              "个人配置的三大类港险：20/80 稳健型储蓄险（防御＞进攻）＋ 40/60 外资型储蓄险（进攻＞防御）、小孩重疾险、以及门槛 1000 万港元起的保单融资套利。",
+              "选经纪人法则：人对了，事就对了，远离无牌照野生经纪人，选头部顶尖合伙人及专业助理团队。"
+            ]
+          }
+        ]
+      },
+      {
+        year: "2024", count: "6 篇", open: false,
+        items: [
+          {
+            dt: "20241125",
+            tt: "尽所能，敬所不能~",
+            ln: "约 2330 字",
+            pub: "2024-11-25 07:42",
+            author: "天玑（原创）",
+            url: "https://mp.weixin.qq.com/s/X234QdfKU3YKkGhyVBggVQ",
+            paras: [
+              "交易操作十要点：赚确定性强的钱；选股「要么第一，要么唯一，最好二者兼得」；派斥候→先锋→大军，市场永远不会错。",
+              "抄底四要点（价格档差拉开、不梭哈、正常不超 8.5 成仓、多元化）与定投三要点；主升浪不出，要出拆成多个 5% 只出 20%，「控成本、撑空间」。",
+              "止损重要，止赚更重要。理性＞赌性的人大多数可以「富一世」；万物皆周期，在春风得意时布局，平淡了才有退路。"
+            ]
+          },
+          {
+            dt: "20241113",
+            tt: "转眼二十年~",
+            ln: "约 2101 字",
+            pub: "2024-11-13 10:58",
+            author: "天玑（原创）",
+            url: "https://mp.weixin.qq.com/s/tgFDI8flwReJbPrnurxvow",
+            paras: [
+              "投资认知十要点：定义资产（能产生收益才是资产，租金不能覆盖月供的贷款房是负债）；保值优先于增值；不在推土机面前捡钢镚。",
+              "过去二十年房产上升浪已结束，未来主流转向现代化金融资产；远离宏大叙事（奶头乐与毒药）；看别人怎么做而不是怎么说。",
+              "买在无人问津处，卖在人声鼎沸时；距第一笔百万级投资转眼已有二十年。"
+            ]
+          },
+          {
+            dt: "20240904",
+            tt: "自驱力~",
+            ln: "约 3200 字",
+            pub: "2024-09-04 17:51",
+            author: "天玑（原创）",
+            url: "https://mp.weixin.qq.com/s/6hbpeefuH2usvk7zYx88kQ",
+            paras: [
+              "育儿总纲：信任和尊重是充分必要外部条件，父母情绪稳定是前提条件；培养精神状态比学习习惯更重要。",
+              "分享老大、老二、老三各自兴趣路径，母子冲突介入三步法（表达信任→换位思考→请求原谅），以及用「脑细胞休息裂变」引导午睡、每年制定计划表的实操细节。"
+            ]
+          },
+          {
+            dt: "20240901",
+            tt: "更可怕的泡沫~",
+            ln: "约 2600 字",
+            pub: "2024-09-01 08:26",
+            author: "天玑（原创）",
+            url: "https://mp.weixin.qq.com/s/VQ1xHU9gNIwe0akQIyzgPw",
+            paras: [
+              "从老大读《日本可以说不》切入，向孩子讲述 80 年代末日本资产泡沫与央行 15 个月加息 5 次至 6% 后刺破泡沫的历史。",
+              "宏观观察：宏大叙事泡沫的破灭比经济泡沫破灭更可怕；历史的一粒灰落在个人头上，体感往往是温水煮青蛙。"
+            ]
+          },
+          {
+            dt: "20240624",
+            tt: "旧事重提",
+            ln: "约 3000 字",
+            pub: "2024-06-24 15:17",
+            author: "天玑",
+            url: "https://mp.weixin.qq.com/s/CcanCQD9iQmjYtx63vx36w",
+            paras: [
+              "详述 2016 年起为三个孩子配置港险重疾险与储蓄险的规划（18 岁生活补充、30 岁婚嫁金、50 岁退休金），核心目的是做阶层滑落的托底隔离。",
+              "拆解港险固收（美债+基建）与权益（美股）底层逻辑，提示汇率、流程、非保证分红及退保四大风险，建议先配齐国内基础保障。"
+            ]
+          },
+          {
+            dt: "20240607",
+            tt: "习惯性跑题",
+            ln: "约 1500 字",
+            pub: "2024-06-07 12:18",
+            author: "天玑（原创）",
+            url: "https://mp.weixin.qq.com/s/1Y6JH5ilhzNRW4MqKaTJ1A",
+            paras: [
+              "高考随笔：回顾省榜眼学长到投行创业、不到四十岁退休梭哈美元资产的路径；提出「一切的终点都是生活，会生活的人才是赢家」。",
+              "陪娃看星舰第四次发射；指出行动力与认知是拉开差距的两大核心，知行合一，财富只是认知的产物。"
+            ]
+          }
+        ]
+      },
+      {
+        year: "2023", count: "3 篇", open: false,
+        items: [
+          {
+            dt: "20230814",
+            tt: "碧桂园还有救吗？",
+            ln: "约 1700 字",
+            pub: "2023-08-14 17:59",
+            author: "金不换（早期署名）",
+            url: "https://mp.weixin.qq.com/s/DsyArcjQxk74wqdG3MkVlA",
+            paras: [
+              "从三四线及远郊土储占比（约 60%）、销售额下滑 61%、海外与境内融资通道收缩、全产业链在下行期从省钱变累赘三条线拆解房企高周转模式的终结。"
+            ]
+          },
+          {
+            dt: "20230811",
+            tt: "搞钱~",
+            ln: "约 2100 字",
+            pub: "2023-08-11 21:15",
+            author: "金不换（早期署名）",
+            url: "https://mp.weixin.qq.com/s/IDfW6FOxc779IEw4FNFYZg",
+            paras: [
+              "回顾初中代写作业、大学开酒吧、美国交换生期间做留学生论文代写五年积累原始资本的经历；成立对冲基金后参照华尔街模型拆解房企财报与表外负债，拒绝公关保持独立表达。"
+            ]
+          },
+          {
+            dt: "20230729",
+            tt: "一场游戏",
+            ln: "约 1900 字",
+            pub: "2023-07-29 22:35",
+            author: "金不换（早期署名）",
+            url: "https://mp.weixin.qq.com/s/A9XGNSGJmgum0fIDIGrKcQ",
+            paras: [
+              "周六用积木、矿泉水瓶和书本搭建城市，陪孩子玩 35 分钟「地震救灾总指挥」游戏，通过追问引导孩子学会从整体到细节的统筹思考；记录孩子三岁问地震、四岁迷火箭、五岁聊黑洞白洞的成长过程。"
+            ]
+          }
+        ]
+      },
+      {
+        year: "2022", count: "1 篇", open: false,
+        items: [
+          {
+            dt: "20221105",
+            tt: "想不出标题",
+            ln: "约 1300 字",
+            pub: "2022-11-05 21:42",
+            author: "金不换（早期署名）",
+            url: "https://mp.weixin.qq.com/s/PqnBQEQ-99VNMTIutqdnPQ",
+            paras: [
+              "金渐成开篇第一文：提出「不是人赚钱，是钱在寻找它的主人，顺势很重要」；回顾 2019 年底按「要么第一，要么唯一」买入龙头股，紧盯美联储加息主线顺应美元潮汐做境外配置。"
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== 渲染辅助函数（含原文自动荧光高亮） ====================
+    function highlightKeyPhrases(text) {
+      const patterns = [
+        /(应对，而不是预测|动态发展的眼光|拒绝刻舟求剑)/g,
+        /(不能再返贫|不能再阶层滑落|安全垫)/g,
+        /(理解生意|买股票就是买公司)/g,
+        /(机会是跌出来的，风险是涨出来的)/g,
+        /(仓位管理是一切的核心和精髓)/g,
+        /(不是投资，这是“拼命”)/g,
+        /(流动性决定财富韧性)/g,
+        /(美股牛长熊短，长期在场是最佳选择)/g,
+        /(企业盈利预期不能断崖式下修)/g,
+        /(降压药，药不能停|隐性天花板)/g,
+        /(会买的不如会卖的|做低成本\/负成本)/g,
+        /(跷跷板的两端|哑铃策略)/g,
+        /(要么第一，要么唯一)/g,
+        /(信任和尊重|父母的情绪稳定很重要|培养精神状态比学习习惯更重要)/g,
+        /(激活他们的目标感|卓越不是一个结果，是一种习惯)/g,
+        /(好好说话就是一个家庭最好的风水|唠叨个不停，管不住嘴，本质上是一种语言暴力)/g,
+        /(46%:25%:29%|43%\+|69%|6\.5成仓|34\.5%|4\.58万美元|4\.7万美元|17%|149\.3万份)/g
+      ];
+      let res = text;
+      patterns.forEach((re) => {
+        res = res.replace(re, '<mark class="hl">$1</mark>');
+      });
+      return res;
+    }
+
+    function createItemCard(item, accentColor) {
+      const quotesHtml = (item.quotes || [])
+        .map((q) => `<p>${highlightKeyPhrases(q)}</p>`)
+        .join("");
+      const isCore = Boolean(item.isCore);
+      const topic = item.topic || "";
+
+      return `
+        <article class="item searchable-card ${isCore ? "is-core" : ""}" data-core="${isCore}" data-topic="${topic}" style="--c:${accentColor}">
+          <div class="item-h">
+            <span class="n">${item.n}</span>
+            <h3>${item.title}</h3>
+            ${isCore ? '<span class="core-badge">⭐ 核心思想</span>' : ""}
+            <span class="when">${item.when}</span>
+          </div>
+          <p>${item.desc}</p>
+          ${topic ? `<div><span class="topic-mini">#${topic}</span></div>` : ""}
+          <details class="raw">
+            <summary><span class="src-tag">原文</span>${item.src}<i class="chev"></i></summary>
+            <div class="raw-body">
+              ${quotesHtml}
+              <div class="raw-meta">
+                <span>${item.when}</span>
+                <a href="${item.url}" target="_blank" rel="noopener">原文 ↗</a>
+              </div>
+            </div>
+          </details>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      // 1. 渲染 02 投资心得
+      Object.keys(MIND_DATA).forEach((yr) => {
+        const data = MIND_DATA[yr];
+        const elXinfa = document.getElementById(`mind-${yr}-xinfa`);
+        const elJiqiao = document.getElementById(`mind-${yr}-jiqiao`);
+        const elGongke = document.getElementById(`mind-${yr}-gongke`);
+        if (elXinfa) elXinfa.innerHTML = data.xinfa.map((i) => createItemCard(i, "#bf6544")).join("");
+        if (elJiqiao) elJiqiao.innerHTML = data.jiqiao.map((i) => createItemCard(i, "#d9822b")).join("");
+        if (elGongke) elGongke.innerHTML = data.gongke.map((i) => createItemCard(i, "#7f8d47")).join("");
+      });
+
+      // 2. 渲染 03 育儿六大主题手风琴
+      const themesContainer = document.getElementById("kid-themes-container");
+      themesContainer.innerHTML = KID_THEMES.map(
+        (th) => `
+        <details class="kt-block" id="${th.id}" open style="--kt-c:${th.c}; --kt-s:${th.s}">
+          <summary>
+            <span class="kt-num">${th.num}</span>
+            <span class="kt-name">${th.name}</span>
+            <span class="kt-desc">${th.desc}</span>
+            <span class="kt-cnt">${th.count}</span>
+            <i class="chev"></i>
+          </summary>
+          <div class="kt-body">
+            <div class="kt-grid">
+              ${th.items
+                .map(
+                  (it) => `
+                <div class="kt-item searchable-card">
+                  <div class="kt-ih">
+                    <span class="n">${it.n}</span>
+                    <b>${it.t}</b>
+                    <span class="refs"><a href="#kts-${it.ref}">[${it.ref}]</a></span>
+                  </div>
+                  <p class="kt-note">${it.note}</p>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </details>
+      `
+      ).join("");
+
+      // 渲染育儿出处索引
+      const srcGrid = document.getElementById("kt-src-grid");
+      srcGrid.innerHTML = KID_SOURCES.map(
+        (s) => `
+        <div class="kt-src-row" id="kts-${s.id}">
+          <span class="k">[${s.id}]</span>
+          <span>${s.dt} ${s.tt} <span class="who">· ${s.who}</span></span>
+          <a href="${s.url}" target="_blank" rel="noopener">原文 ↗</a>
+        </div>
+      `
+      ).join("");
+
+      // 渲染育儿按年归档
+      Object.keys(KID_ARCHIVES).forEach((yr) => {
+        const el = document.getElementById(`kid-${yr}-grid`);
+        if (el) el.innerHTML = KID_ARCHIVES[yr].map((i) => createItemCard(i, "#7f8d47")).join("");
+      });
+
+      // 3. 渲染 04 社会观察
+      Object.keys(SOC_DATA).forEach((yr) => {
+        const el = document.getElementById(`soc-${yr}-grid`);
+        if (el) el.innerHTML = SOC_DATA[yr].map((i) => createItemCard(i, "#c25b7c")).join("");
+      });
+
+      // 4. 渲染 05 金句墙（含一键复制按钮）
+      Object.keys(QUOTES_DATA).forEach((yr) => {
+        const el = document.getElementById(`quote-${yr}-grid`);
+        if (el) {
+          el.innerHTML = QUOTES_DATA[yr]
+            .map(
+              (q) => `
+            <div class="quote searchable-card">
+              <p>${q.text}</p>
+              <div class="from">
+                <i></i><span>${q.from}</span>
+                <button class="copy-quote-btn" data-copy="${q.text.replace(/"/g, "&quot;")} —— 天玑 ${q.from}">复制</button>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+        }
+      });
+
+      // 5. 渲染 06 原文库
+      const srcContainer = document.getElementById("src-container");
+      srcContainer.innerHTML = ARTICLES_ARCHIVE.map(
+        (grp) => `
+        <div class="year-block" id="src-${grp.year}">
+          <details class="lib-year" ${grp.open ? "open" : ""}>
+            <summary>
+              <span class="yr">${grp.year}</span>
+              <span class="cnt">${grp.count}</span>
+              <span class="hint">最新在上 · 点击展开文章列表</span>
+              <span class="chev"></span>
+            </summary>
+            <div class="lib-list">
+              ${grp.items
+                .map(
+                  (art) => `
+                <details class="lib-item searchable-card">
+                  <summary>
+                    <span class="dt">${art.dt}</span>
+                    <span class="tt">${art.tt}</span>
+                    <span class="ln">${art.ln}</span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="lib-body">
+                    <div class="meta">
+                      <span>公众号：金渐成</span>
+                      <span>作者：${art.author}</span>
+                      <span>发布：${art.pub}</span>
+                      <a href="${art.url}" target="_blank" rel="noopener">原文链接 ↗</a>
+                    </div>
+                    ${art.paras.map((p) => `<p>${highlightKeyPhrases(p)}</p>`).join("")}
+                  </div>
+                </details>
+              `
+                )
+                .join("")}
+            </div>
+          </details>
+        </div>
+      `
+      ).join("");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制金句到剪贴板");
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 交互逻辑初始化 ====================
+    function initInteractions() {
+      // 0. 金句一键复制事件委托
+      document.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest(".copy-quote-btn");
+        if (copyBtn) {
+          const text = copyBtn.getAttribute("data-copy");
+          copyTextFallback(text);
+        }
+      });
+
+      // 1. 持仓明细筛选与过滤
+      const posPills = document.querySelectorAll("#posFilters .filter-pill");
+      const posSearchInput = document.getElementById("posSearchInput");
+      const posRows = document.querySelectorAll("#posTable tbody tr");
+      let currentAcctFilter = "all";
+
+      function filterPosTable() {
+        const kw = posSearchInput.value.trim().toLowerCase();
+        posRows.forEach((tr) => {
+          const acct = tr.getAttribute("data-acct") || "";
+          const matchAcct =
+            currentAcctFilter === "all" ||
+            (currentAcctFilter === "独立"
+              ? ["独立", "跨账户", "国际账户", "未注明"].includes(acct)
+              : acct === currentAcctFilter);
+          const matchKw = !kw || tr.textContent.toLowerCase().includes(kw);
+          tr.style.display = matchAcct && matchKw ? "" : "none";
+        });
+      }
+
+      posPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          posPills.forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          currentAcctFilter = btn.getAttribute("data-filter");
+          filterPosTable();
+        });
+      });
+      posSearchInput.addEventListener("input", filterPosTable);
+
+      // 2. 年份 Tab 切换（投资心得 & 金句）
+      document.querySelectorAll(".year-tabs").forEach((tabBar) => {
+        const targetId = tabBar.getAttribute("data-target");
+        const container = document.getElementById(targetId);
+        const tabs = tabBar.querySelectorAll(".ytab");
+        const blocks = container.querySelectorAll(".year-block[data-year-block]");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            const yr = tab.getAttribute("data-year");
+            blocks.forEach((b) => {
+              b.style.display = yr === "all" || b.getAttribute("data-year-block") === yr ? "" : "none";
+            });
+          });
+        });
+      });
+
+      // 3. 全局实时搜索 + 核心重磅开关 + 跨年主题标签联动
+      const globalSearch = document.getElementById("globalSearch");
+      const searchStatus = document.getElementById("searchStatus");
+      const resetSearchBtn = document.getElementById("resetSearchBtn");
+      const coreOnlyBtn = document.getElementById("coreOnlyBtn");
+      const topicChips = document.querySelectorAll("#mindTopicBar .tchip");
+
+      let isCoreOnly = false;
+      let activeTopic = "all";
+
+      function applyAllCardFilters() {
+        const kw = globalSearch.value.trim().toLowerCase();
+        const cards = document.querySelectorAll(".searchable-card");
+        let hitCount = 0;
+
+        cards.forEach((c) => {
+          const textMatch = !kw || c.textContent.toLowerCase().includes(kw);
+          // 仅对带有 data-core 属性的心得卡片过滤核心重磅
+          const hasCoreAttr = c.hasAttribute("data-core");
+          const coreMatch = !isCoreOnly || !hasCoreAttr || c.getAttribute("data-core") === "true";
+          // 仅对带有 data-topic 属性的心得卡片过滤主题
+          const hasTopicAttr = c.hasAttribute("data-topic");
+          const topicMatch = activeTopic === "all" || !hasTopicAttr || c.getAttribute("data-topic") === activeTopic;
+
+          const visible = textMatch && coreMatch && topicMatch;
+          c.classList.toggle("hidden-item", !visible);
+          if (visible) hitCount++;
+        });
+
+        const hasActiveFilter = Boolean(kw) || isCoreOnly || activeTopic !== "all";
+        if (kw) {
+          document.querySelectorAll("details.lib-year, details.kt-block").forEach((d) => (d.open = true));
+          searchStatus.textContent = `命中 ${hitCount} 条`;
+        } else if (isCoreOnly || activeTopic !== "all") {
+          searchStatus.textContent = `筛选展示 ${hitCount} 条`;
+        } else {
+          searchStatus.textContent = "";
+        }
+        resetSearchBtn.style.display = hasActiveFilter ? "inline-block" : "none";
+      }
+
+      globalSearch.addEventListener("input", applyAllCardFilters);
+
+      coreOnlyBtn.addEventListener("click", () => {
+        isCoreOnly = !isCoreOnly;
+        coreOnlyBtn.classList.toggle("core-active", isCoreOnly);
+        coreOnlyBtn.textContent = isCoreOnly ? "⭐ 已开启：仅看核心" : "⭐ 仅看核心重磅";
+        applyAllCardFilters();
+        showToast(isCoreOnly ? "已切换为「仅看核心重磅观点」模式" : "已恢复显示全部条目");
+      });
+
+      topicChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          topicChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeTopic = chip.getAttribute("data-topic");
+          applyAllCardFilters();
+        });
+      });
+
+      // 顶部 10 秒看懂核心思想卡片点击联动
+      document.querySelectorAll(".tk-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kw = btn.getAttribute("data-jump-kw");
+          globalSearch.value = kw;
+          applyAllCardFilters();
+          // 自动展开匹配卡片的原文并滚动到首个命中处
+          const firstHit = Array.from(document.querySelectorAll(".searchable-card:not(.hidden-item)")).find(
+            (el) => !el.closest(".takeaways")
+          );
+          if (firstHit) {
+            const rawDetails = firstHit.querySelector("details.raw");
+            if (rawDetails) rawDetails.open = true;
+            firstHit.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+
+      resetSearchBtn.addEventListener("click", () => {
+        globalSearch.value = "";
+        isCoreOnly = false;
+        coreOnlyBtn.classList.remove("core-active");
+        coreOnlyBtn.textContent = "⭐ 仅看核心重磅";
+        activeTopic = "all";
+        topicChips.forEach((c) => c.classList.toggle("active", c.getAttribute("data-topic") === "all"));
+        applyAllCardFilters();
+      });
+
+      // 4. 一键展开/收起所有原话细节
+      const toggleAllBtn = document.getElementById("toggleAllDetailsBtn");
+      let allExpanded = false;
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        document.querySelectorAll("details.raw").forEach((d) => {
+          d.open = allExpanded;
+        });
+        toggleAllBtn.textContent = allExpanded ? "收起全部原话" : "展开全部原话";
+      });
+
+      // 5. 侧边栏滚动联动、顶部阅读进度条与回到顶部按钮
+      const links = Array.from(document.querySelectorAll(".nav a"));
+      const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+      const topBtn = document.getElementById("topBtn");
+      const readProgress = document.getElementById("readProgress");
+
+      function onScroll() {
+        const y = window.scrollY + 150;
+        let idx = 0;
+        secs.forEach((s, i) => {
+          if (s && s.offsetTop <= y) idx = i;
+        });
+        links.forEach((a, i) => a.classList.toggle("on", i === idx));
+        topBtn.classList.toggle("show", window.scrollY > 500);
+
+        // 更新顶部阅读进度条
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        readProgress.style.width = pct + "%";
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      links.forEach((a) => {
+        a.addEventListener("click", () => {
+          links.forEach((x) => x.classList.remove("on"));
+          a.classList.add("on");
+        });
+      });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      initInteractions();
+    });
+  </script>
+</body>
+</html>
