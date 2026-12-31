@@ -2,8 +2,17 @@
 
 - 本仓库托管「天玑 · 投资与育儿工作台」在线版：https://zhujiawei1233-ux.github.io/tianji-workbench/
 - 主文件为仓库根目录下的 `index.html`（通过 GitHub Pages 从 `main` 分支自动发布）。
-- 页面结构主要包含六大板块：持仓与配置（`inv-pos`）、投资心法（`inv-mind` / `MIND_DATA`）、育儿与成长（`kid` / `KID_THEMES`、`KID_SOURCES`、`KID_ARCHIVES`）、社会与人情（`soc` / `SOC_DATA`）、金句摘录（`quote` / `QUOTES_DATA`）、资料与文章归档（`src` / `ARTICLES_ARCHIVE`）。
-- 当用户在对话中提供新的投资记录、育儿观察、文章摘录、金句或要求修改「天玑工作台」界面时：
+- 页面结构主要包含八大板块：
+  - `01` 投资仓位一览（`inv-pos`）
+  - `02` 投资心得（`inv-mind` / `MIND_DATA`）
+  - `03` 育儿理念（`kid` / `KID_THEMES` 含 `07 分龄培养`、`KID_SOURCES`、`KID_ARCHIVES`）
+  - `04` 社会观察（`soc` / `SOC_DATA`）
+  - `05` 历史总结（`hist` / `HIST_DATA`）
+  - `06` 未来预测（`fut` / `FUT_DATA`）
+  - `07` 金句（`quote` / `QUOTES_DATA`）
+  - `08` 原文库（`src` / `ARTICLES_ARCHIVE`，支持 `金渐成` 与关联号 `天机奇谈`）
+- 当用户在对话中提供新的文章链接、投资记录、育儿观察、历史/未来观点、金句或界面修改需求时：
   1. 直接修改本仓库中的 `index.html`（勿改动 `hushui-research-desk` 仓库）；
-  2. 同步更新页面中展示的更新时间/版本信息（如有）；
-  3. 提交并 `git push origin main`，使在线网页链接自动同步最新内容（约 30–60 秒生效）。
+  2. 同步更新页面中展示的更新时间、侧边栏/板块统计数字与页脚归档列表；
+  3. 提交并 `git push origin main`，等待约 30–60 秒后校验在线页面渲染无误。
+- 当前存档基准：数据截至 `2026-12-31`（共 35 篇文章）。
